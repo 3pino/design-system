@@ -159,7 +159,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 
 主な使い分け: 本文 `--fs-body` + `--lh-body`、設定の行 `--fs-base`（説明文 `--fs-sm`）、小見出し `--fs-sm` + `--fw-bold`（セクション見出しは字間 0.06em）、キー表示 `--mono` + `--fs-sm`。
 
-高さの基準（直書き）: ボタン 36px / 入力欄 40px / アイコンボタン 34px / トグル 38×22 / セグメント内ボタン 32px。画面端の左右余白は `--space-7`（16px）。
+高さの基準（直書き）: ボタン 36px / 入力欄 36px / アイコンボタン 34px / トグル 38×22 / セグメント内ボタン 32px。画面端の左右余白は `--space-7`（16px）。
 
 **タイポグラフィを変えたいとき**は、トークンの値を変えるだけでよい（例: 本文を 16px にするなら `--fs-body: 16px`）。
 
@@ -186,7 +186,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | アイコン | `.icon`（`.icon-sm` 14 / `.icon-md` 16 / `.icon-lg` 20） | `flex: none`（縮まない）。Lucide、線幅 2 固定。大きさは 3 段階だけ使う |
 | アイコンボタン | `.icon-btn`（`.active`） | 34px 角・`--radius-sm`・背景なし・`--text-muted`。ホバーで `--hover` 地 + `--text`。`.active` は `--accent` + `--accent-soft` 地。disabled は opacity .45 |
 | ボタン | `.btn`（`.primary` `.danger` `.ghost` `.btn-icon-only`） | 高さ 36px・横 12px・枠 1px `--border`・地 `--surface-2`・font-weight 500。`.primary` は `--accent` 地 + `--on-accent` 文字、`.danger` は `--danger` 地。ホバーは `brightness(1.06)`（通常ボタンは枠が `--text-muted` に）。`.ghost` は背景も枠もなく、ホバー・フォーカスで `--hover`、押下で `--surface-2`。disabled は opacity .5 |
-| 入力欄 | `.input` / `.textarea` / `.select` | 高さ 40px（textarea は最小 80px・縦にだけ伸びる）・`--bg` 地・枠 `--border`。フォーカスで枠 `--border-focus` + 地 `--field-focus-bg`（青くしない）。エラーは `aria-invalid="true"`（枠が `--danger`）、無効は `disabled`（opacity .5） |
+| 入力欄 | `.input` / `.textarea` / `.select` | 高さ 36px（textarea は最小 80px・縦にだけ伸びる）・`--bg` 地・枠 `--border`。フォーカスで枠 `--border-focus` + 地 `--field-focus-bg`（青くしない）。エラーは `aria-invalid="true"`（枠が `--danger`）、無効は `disabled`（opacity .5） |
 | 補足・エラー文 | `.field-hint` / `.field-error` | 入力欄の下の 12px。`--text-muted` / `--danger` |
 | チェック・ラジオ | `.checkbox` / `.radio` + `.check`（ラベル） | 18px。ON は `--accent` 地（チェックは `--on-accent`）。`indeterminate`・`aria-invalid`・`disabled` 対応。`<label class="check"><input type="checkbox" class="checkbox">名前</label>` |
 | 小見出し | `.field-label` | 入力欄の上に置く 12px/700 の `--text-muted` |
