@@ -194,14 +194,16 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | スライダー | `.slider` / `-input` / `-value` | トラック 4px（`--border`）、つまみ 16px の `--accent` 丸。値は 12px・等幅数字・右寄せ |
 | セグメント | `.segmented` / `-option`（`-selected`） | 地 `--surface-2` の枠、内側 4px。選択中の項目は `--bg` 地 + `--text`、他は `--text-muted`。高さ 32px・12px/600 |
 | タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベルを等分。選択は `--accent`。`.nav-bar-side` で幅 76px の左縦並び（右線 1px） |
+| 全画面パネルの見出し | `.top-bar.panel-bar` / `-main` | 左 `--space-7`・右 `--space-4`・下 `--space-3`、下に 1px の `--border`。`-main` は残りの幅（最小高さ 34px） |
 | バッジ | `.badge` | 高さ 18px・min-width 18px・丸・`--accent` 地・10px/700 |
 | 未読の点 | `.nav-bar-item-alert` | 9px の `--danger` 丸 + `0 0 0 2px var(--surface)` の縁取り |
 | キー表示 | `.kbd` | 枠 1px（下だけ 2px）・`--surface-2` 地・等幅 12px |
 | 区切り線 | `.divider` | `border-top: 1px solid var(--border)` |
 | 設定セクション | `.setting-section` | 上下 16px。前にセクションがあるときだけ上端に区切り線。見出し 12px/700/`--text-muted`/字間 0.06em。中身は 10px 間隔 |
 | 設定の行 | `.setting-row` | 左に名前 + 説明、右に操作。14px、間隔 12px。`.setting-row-button` で行全体が ghost ボタン |
+| 並べ替えリスト | `.sortable-list` / `-item` / `-body` | 行は `.sortable-list-body` が当たり判定（`cursor: grab`・`touch-action: pan-y`）。持ち上げ（`-item-lifted`）と選択（`-item-selected`）は中の `.setting-row` に影。行の移動は使う側が `transform` で行い、`transition` 180ms（ドラッグ中・離した直後は 0） |
 | 状態表示 | `.status-line`（`-muted` `-ok` `-accent` `-warn` `-error`） | アイコン + 14px/600 の 1 行。色は意味色 |
-| メニュー | `.menu` / `.menu-item`（`-danger`） | `--surface` 地・枠 1px・`--radius`・`--shadow`・padding 4px・min-width 200px。項目は padding 8×10・`--radius-sm`・間隔 10px、ホバー/押下で `--surface-2`。`--z-menu`（背後に透明な `.menu-backdrop`） |
+| メニュー | `.menu` / `.menu-item`（`-danger`） | `--surface` 地・枠 1px・`--radius`・`--shadow`・padding 4px・min-width 200px。項目は padding 8×10・`--radius-sm`・間隔 10px、ホバー/押下で `--surface-2`。`:disabled` は `--text-muted`・ホバーなし（理由は `.menu-item-label` 内の `.menu-item-reason`）。`--z-menu`（背後に透明な `.menu-backdrop`） |
 | 補完候補 | `.suggest-list` / `-item`（`-selected`） | メニューと同じ面。選択中は `--accent-soft` 地。タイトル 600、詳細は 12px `--text-muted` で省略表示 |
 | モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(420px, 100vw-32px)`・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px（`.modal-actions`） |
 | トースト | `.toasts` > `.toast`（`-error` `-text` `-action`） | 画面上部中央（幅 min(440px, 100vw-24px)）、`--surface`・枠・`--shadow`・14px。エラーは左に 3px の `--danger` 帯だけ |
@@ -224,7 +226,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 
 - 動きは `--dur`（0.15s）に統一。イージングは `--ease`（`ease-out`）。
 - `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。
-- ホバー表現は `@media (hover: hover)` の中だけ（タッチ操作のデバイスで押したあと明るいまま残るのを防ぐ）。`.menu-item`・`.icon-btn` が該当。
+- ホバー表現は `@media (hover: hover)` の中だけ（タッチ操作のデバイスで押したあと明るいまま残るのを防ぐ）。`.menu-item`・`.icon-btn`・`.nav-bar-item` が該当。
 - アイコンだけのボタンには必ず `aria-label`（見える補足は `data-tooltip`）。飾りのアイコンは `aria-hidden`。
 - キーボードフォーカスは `:focus-visible` の 2px `--ring` 輪郭。
 - 色だけに頼らない（状態はアイコン・文言・形も併用）。

@@ -23,6 +23,26 @@
   padding-top: calc(env(safe-area-inset-top) + var(--space-4));
 }
 
+/* 全画面パネルの見出しの行（.top-bar と併用する）。上の余白は .top-bar のもの（省略形の padding で上まで消さない）。
+   <header class="top-bar panel-bar"><div class="panel-bar-main">題名や場所</div>右の操作…</header> */
+.panel-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-4);
+  padding-bottom: var(--space-3);
+  padding-left: var(--space-7);
+  border-bottom: 1px solid var(--border);
+}
+.panel-bar-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -466,8 +486,11 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-semibold);
 }
-.nav-bar .nav-bar-item:hover {
-  color: var(--text);
+/* タッチ操作のデバイスでは、押したあとも :hover が残って選んでいない項目が明るいままになるので、ホバーできる環境だけにする */
+@media (hover: hover) {
+  .nav-bar .nav-bar-item:hover {
+    color: var(--text);
+  }
 }
 .nav-bar .nav-bar-item.nav-bar-item-selected {
   color: var(--accent);
@@ -595,6 +618,80 @@
   outline-offset: -2px;
 }
 
+/* 並べ替えできるリスト（ドラッグ・長押し・上下キー）。行の位置は使う側が transform で動かす。
+   <div class="sortable-list"><div class="sortable-list-item"><div class="sortable-list-body">中身（.setting-row など）</div></div>…</div>
+   状態: .sortable-list-dragging（リスト）、.sortable-list-settling（離したあと）、
+   .sortable-list-item-dragging / -lifted（持ち上げ）/ -selected（編集モードで選択） */
+.sortable-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+/* ドラッグの間は文字を選べないようにする */
+.sortable-list.sortable-list-dragging {
+  user-select: none;
+}
+.sortable-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  /* ほかの行が空きへ滑る */
+  transition: transform 180ms ease;
+}
+/* 動かしている行は、ポインターに遅れずについてくる。離したあとは並びに合わせて滑らせる */
+.sortable-list-item.sortable-list-item-dragging,
+.sortable-list.sortable-list-settling .sortable-list-item {
+  transition: none;
+}
+/* 持ち上げた行（長押しの成立から、離すまで）と、編集モードで選んだ行は、影を付ける（行の大きさは変えない） */
+.sortable-list-item.sortable-list-item-lifted {
+  z-index: 1;
+}
+.sortable-list-item-lifted .setting-row {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.sortable-list-item-selected .setting-row {
+  background: var(--field-focus-bg);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+/* 行の大部分が当たり判定。縦はページのスクロールに任せ（タッチの並べ替えは長押しのあとだけ）、横の動きは何もしない */
+.sortable-list-body {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: var(--radius-sm);
+  /* 長押し（タッチ）で文字が選ばれたり、読み上げ・コピーの枠が出たりしないように。入力欄などは除く */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.sortable-list-body input,
+.sortable-list-body textarea,
+.sortable-list-body select,
+.sortable-list-body [contenteditable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.sortable-list-body:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.sortable-list-item-dragging .sortable-list-body {
+  cursor: grabbing;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sortable-list-item {
+    transition: none;
+  }
+}
+
 /* アイコン付きの1行の状態表示（「最新です」「確認中…」など） */
 .status-line {
   display: flex;
@@ -664,6 +761,27 @@
 }
 .menu-item.menu-item-danger {
   color: var(--danger);
+}
+/* 押せない項目: 項目名は薄く、理由（.menu-item-reason）は項目名（.menu-item-label）の下に小さく */
+.menu-item:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+.menu-item:disabled:hover,
+.menu-item:disabled:active {
+  background: transparent;
+}
+.menu-item-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1;
+}
+.menu-item-reason {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 /* 入力欄の補完候補（メンションなど）。位置は使う側で決める */
