@@ -133,7 +133,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 - ダークの値は **2 か所に同じものを書く**（`@media` 内と `:root[data-theme='dark']`）。トークンを足したら両方に足すこと。
 - `color-scheme: light | dark` も一緒に切り替える（スクロールバー・フォーム部品の色が追従する）。
 
-利用者向けにトークンを上書きするカスタムテーマの仕組みは [`THEMES.md`](THEMES.md)。
+利用者向けにトークンを上書きするカスタムテーマの仕組みは disnans の [テーマの作り方](https://github.com/3pino/disnans/blob/master/docs/themes.md)。
 
 ## タイポグラフィ・形・影・余白
 
