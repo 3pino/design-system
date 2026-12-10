@@ -7,11 +7,11 @@ on:
 
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npx --yes -p github:3pino/works#v0.12.0 check-docs
-      - run: npx --yes -p github:3pino/works#v0.12.0 check-typos
+      - run: npx --yes -p github:3pino/works#v0.13.2 check-docs
+      - run: npx --yes -p github:3pino/works#v0.13.2 check-typos
