@@ -1,1 +1,5 @@
 node_modules/
+
+# Local only (not in the repository)
+/AGENTS.md
+/FEEDBACKS.md
