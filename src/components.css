@@ -274,10 +274,16 @@
   color: var(--text-muted);
 }
 
-.scroll {
-  overflow-y: auto;
+.scroll,
+.scroll-x {
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+}
+.scroll {
+  overflow-y: auto;
+}
+.scroll-x {
+  overflow-x: auto;
 }
 
 .badge {
@@ -949,4 +955,33 @@
     opacity: 1;
     transition-delay: 0.4s;
   }
+}
+
+/* Page frame (used with ui-kit-web Page.svelte) */
+.page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page-title {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+.page-body {
+  flex: 1;
+  min-height: 0;
+}
+/* Headless page (no top bar): leave room below the status bar / notch */
+.page-headless {
+  padding-top: max(env(safe-area-inset-top), var(--space-4));
+}
+.page-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
 }

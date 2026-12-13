@@ -195,6 +195,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | セグメント | `.segmented` / `-option`（`-selected`） | 地 `--surface-2` の枠、内側 4px。選択中の項目は `--bg` 地 + `--text`、他は `--text-muted`。高さ 32px・12px/600 |
 | タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベルを等分。選択は `--accent`。`.nav-bar-side` で幅 76px の左縦並び（右線 1px） |
 | 全画面パネルの見出し | `.top-bar.panel-bar` / `-main` | 左 `--space-7`・右 `--space-4`・下 `--space-3`、下に 1px の `--border`。`-main` は残りの幅（最小高さ 34px） |
+| ページ枠 | `.page` / `-title` / `-body` / `-headless` / `-inner` | 1 画面の枠（`ui/Page.svelte`）。`-title` は 16px/700、`-body` は残りの高さ、`-headless` は見出し無し時の上余白、`-inner` は最大幅 720px・余白 `--space-7`・縦並び |
 | バッジ | `.badge` | 高さ 18px・min-width 18px・丸・`--accent` 地・10px/700 |
 | 未読の点 | `.nav-bar-item-alert` | 9px の `--danger` 丸 + `0 0 0 2px var(--surface)` の縁取り |
 | キー表示 | `.kbd` | 枠 1px（下だけ 2px）・`--surface-2` 地・等幅 12px |
@@ -208,7 +209,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(420px, 100vw-32px)`・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px（`.modal-actions`） |
 | トースト | `.toasts` > `.toast`（`-error` `-text` `-action`） | 画面上部中央（幅 min(440px, 100vw-24px)）、`--surface`・枠・`--shadow`・14px。エラーは左に 3px の `--danger` 帯だけ |
 | ツールチップ | `[data-tooltip]`（`data-tooltip-pos="bottom"`） | アイコンだけのボタンの補足。ホバー（0.4s 後）かキーボードフォーカスで出る。読み上げは `aria-label`。親の `overflow` で切れるので端は下向きに |
-| スクロール領域 | `.scroll` | `overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent` |
+| スクロール領域 | `.scroll` / `.scroll-x` | `overflow-y: auto` / `overflow-x: auto`、`scrollbar-width: thin; scrollbar-color: var(--border) transparent` |
 | 回転 | `.spin` | 0.9s linear 無限 |
 
 重なり順は `--z-dropdown` 20 / `--z-menu` 30 / `--z-modal` 80 / `--z-toast` 90 / `--z-tooltip` 100（`tokens.css`）。
