@@ -229,7 +229,8 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 ## モーション・アクセシビリティ・タッチ
 
 - 動きは `--dur`（0.15s）に統一。イージングは `--ease`（`ease-out`）。
-- `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。
+- `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。JS の `element.animate()` を使う場合は `base.css` が効かないため、呼ぶ側で `matchMedia('(prefers-reduced-motion: reduce)').matches` を確認して省く。
+- 要素を `translate` でスライドさせる遷移では、もともと溢れていない軸（`scrollWidth <= clientWidth` / `scrollHeight <= clientHeight`）を遷移中 `overflow: hidden` で固定し、重ねる要素の寸法も `100%` や可視範囲内に収めてサブピクセル丸めを避ける（一時的なスクロールバーの出現・消滅で画面全体がガタつくのを防ぐ）。
 - ホバー表現は `@media (hover: hover)` の中だけ（タッチ操作のデバイスで押したあと明るいまま残るのを防ぐ）。`.menu-item`・`.icon-btn`・`.nav-bar-item` が該当。
 - アイコンだけのボタンには必ず `aria-label`（見える補足は `data-tooltip`）。飾りのアイコンは `aria-hidden`。
 - キーボードフォーカスは `:focus-visible` の 2px `--ring` 輪郭。
