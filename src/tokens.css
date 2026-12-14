@@ -24,6 +24,10 @@
   --ring: oklch(0.45 var(--chroma) var(--hue));
   --text-muted: oklch(0.48 var(--chroma) var(--hue));
   --text: oklch(0.22 var(--chroma) var(--hue));
+  /* ナビバーの項目。色が見分けられなくても（グレースケール・色覚の違い）選択中がわかるよう、明るさを 0.2 以上離す。
+     非選択は 10px のラベルなので、--surface に対して 4.5:1 程度を保つ */
+  --nav-item: oklch(0.52 var(--chroma) var(--hue));
+  --nav-item-selected: oklch(0.32 var(--chroma-accent) var(--hue-accent));
 
   --accent: oklch(0.45 var(--chroma-accent) var(--hue-accent));
   --mention: oklch(0.45 var(--chroma-mention) var(--hue-mention));
@@ -92,6 +96,7 @@
   --fs-xl: 20px; /* 画面の大見出し */
   --fs-2xl: 24px;
   /* 太さ */
+  --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
@@ -111,10 +116,11 @@
 
   --nav-side-w: 76px;
   --panel-w: 420px;
-  --font: system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+  /* Noto 系を先頭に（入っていれば Noto を使う） */
+  --font: 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
     'Yu Gothic UI', Meiryo, sans-serif;
-  --serif: ui-serif, 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif', Georgia, serif;
-  --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'Noto Sans Mono', Menlo, Consolas, monospace;
+  --serif: 'Noto Serif JP', 'Noto Serif', ui-serif, 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --mono: 'Noto Sans Mono', ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -130,6 +136,8 @@
     --ring: oklch(0.84 var(--chroma) var(--hue));
     --text-muted: oklch(0.7 var(--chroma) var(--hue));
     --text: oklch(0.93 var(--chroma) var(--hue));
+    --nav-item: oklch(0.62 var(--chroma) var(--hue));
+    --nav-item-selected: oklch(0.86 calc(var(--chroma-accent) * 0.5) var(--hue-accent));
 
     --accent: oklch(0.74 var(--chroma-accent) var(--hue-accent));
     --mention: oklch(0.74 var(--chroma-mention) var(--hue-mention));
@@ -161,6 +169,8 @@
   --ring: oklch(0.84 var(--chroma) var(--hue));
   --text-muted: oklch(0.7 var(--chroma) var(--hue));
   --text: oklch(0.93 var(--chroma) var(--hue));
+  --nav-item: oklch(0.62 var(--chroma) var(--hue));
+  --nav-item-selected: oklch(0.86 calc(var(--chroma-accent) * 0.5) var(--hue-accent));
 
   --accent: oklch(0.74 var(--chroma-accent) var(--hue-accent));
   --mention: oklch(0.74 var(--chroma-mention) var(--hue-mention));
