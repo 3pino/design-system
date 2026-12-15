@@ -24,7 +24,7 @@ npm install github:3pino/design-system#v0.4.3
 ### 2. 読み込む
 
 ```css
-/* アプリの入り口の CSS */
+/* アプリのエントリーポイントの CSS */
 @import '@3pino/design-system';
 /* アプリ固有の上書きや追加は、このあとに書く */
 :root { --hue: 150; --font: 'Inter', system-ui, sans-serif; }
