@@ -1,0 +1,16 @@
+/* 画面の文字を、長押し・ドラッグで選択させない（オプトイン。本文を選べるようにしたいアプリは読み込まない）。
+   選べるのは入力欄の中身と、`.selectable` を付けたもの（中身ごと）だけ。
+   @import '@3pino/design-system/no-select.css'; */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input,
+textarea,
+[contenteditable='true'],
+.selectable,
+.selectable * {
+  -webkit-user-select: text;
+  user-select: text;
+}

@@ -577,29 +577,44 @@
 }
 
 /* 設定の1行。左に名前と説明、右に操作を置く */
+/* アイコン・名前（と説明）・操作は、行の中で縦に中央にそろえる。
+   横に並ぶ幅（名前の実幅 + 操作の実幅 + 間隔）があるときは、名前と操作を同じ段に置く。足りないときだけ操作を次の段へ回す。
+   幅の閾値（コンテナクエリ）は使わず、流し込みの折り返しで決める。説明は名前の下（同じ欄の中）で、名前の幅に合わせて折り返す */
 .setting-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-6);
+  column-gap: var(--space-6);
+  row-gap: var(--space-3);
   font-size: var(--fs-base);
 }
 .setting-row-icon {
   color: var(--text-muted);
 }
+.setting-row > .setting-row-icon {
+  flex: none;
+}
 .setting-row-info {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
 }
 .setting-row-description {
+  margin-top: var(--space-1);
+  /* 説明の長さは段の決め方に入れない（名前の欄の幅に合わせて折り返す） */
+  width: 0;
+  min-width: 100%;
   color: var(--text-muted);
   font-size: var(--fs-sm);
 }
 .setting-row-control {
+  position: relative;
+  flex: none;
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-4);
-  flex: none;
+  margin-left: auto;
 }
 /* 行全体を押せるボタンにした設定の行（SettingRow に onclick を渡したとき）。ghost ボタンと同じ色 */
 .setting-row-button {
@@ -624,6 +639,12 @@
 .setting-row-button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: -2px;
+}
+/* タッチのデバイスでは、押した行が、前の画面へ戻ったあとも :hover の明るい色のまま残る（最後に触った要素を hover とみなす）。押している間（:active）だけ色をつける */
+@media (hover: none) {
+  .setting-row-button:hover:not(:active):not(:focus-visible) {
+    background: transparent;
+  }
 }
 
 /* 並べ替えできるリスト（ドラッグ・長押し・上下キー）。行の位置は使う側が transform で動かす。
@@ -957,6 +978,33 @@
     opacity: 1;
     transition-delay: 0.4s;
   }
+}
+
+/* 画面の枠。広い画面は左にナビ（.nav-bar-side）、モバイル（767px 以下）は下にナビ。
+   <div class="shell" class:shell-mobile><main class="shell-main">…</main><nav class="nav-bar app-nav-bar">…</nav></div>
+   ナビは DOM では本文のあと（下に置く並び）にし、広い画面では order で左の列へ移す */
+.shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--nav-side-w) minmax(0, 1fr);
+}
+.shell.shell-mobile {
+  display: flex;
+  flex-direction: column;
+}
+.shell:not(.shell-mobile) > .app-nav-bar {
+  order: -1;
+}
+.shell-main {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+/* 画面の下に出すナビは、端末のナビゲーションバー（Android の edge-to-edge など）の分を空け、ないときも最低限の余白を取る（左に出すときは要らない） */
+.nav-bar.app-nav-bar:not(.nav-bar-side) {
+  padding-bottom: max(env(safe-area-inset-bottom), var(--space-6));
 }
 
 /* Page frame (used with ui-kit-web Page.svelte) */

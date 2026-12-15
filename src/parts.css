@@ -1,0 +1,122 @@
+/* アプリの画面でよく使う、小さな汎用クラス（オプトイン）。
+   名前が短く、アプリの部品の名前とぶつかりやすいので、index.css には入れない。使うアプリだけが読み込む。
+   @import '@3pino/design-system/parts.css';
+
+   面: .card（-warn・-title）。並び: .row（-wrap）・.grow。文字: .small・.block-title・.empty・.error-text。
+   状態: .pill（-ok・-bad・-warn・-muted・-accent）。量: .bar（-full）。入力: .field。選択: .chips・.chip（-on） */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-6) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.card-warn {
+  border-color: var(--warning);
+}
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: var(--fw-semibold);
+}
+.card-title > .grow {
+  flex: 1;
+  min-width: 0;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.row-wrap {
+  flex-wrap: wrap;
+}
+.small {
+  font-size: var(--fs-sm);
+}
+.block-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+.pill-ok {
+  color: var(--success);
+}
+.pill-bad {
+  color: var(--danger);
+}
+.pill-warn {
+  color: var(--warning);
+}
+.pill-muted {
+  color: var(--text-muted);
+}
+.pill-accent {
+  color: var(--accent);
+}
+.bar {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+.bar > div {
+  height: 100%;
+  background: var(--accent);
+}
+.bar-full > div {
+  background: var(--danger);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.chip {
+  height: 30px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+.chip-on {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.error-text {
+  margin: 0;
+  color: var(--danger);
+  font-size: var(--fs-base);
+}

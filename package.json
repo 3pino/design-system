@@ -1,6 +1,6 @@
 {
   "name": "@3pino/design-system",
-  "version": "0.4.5",
+  "version": "0.5.0",
   "description": "3pino のアプリ共通のデザインシステム（CSS トークン・ベース・部品）",
   "license": "MIT",
   "type": "module",
@@ -12,7 +12,9 @@
     "./base.css": "./src/base.css",
     "./components.css": "./src/components.css",
     "./package.json": "./package.json",
-    "./avatar.css": "./src/avatar.css"
+    "./avatar.css": "./src/avatar.css",
+    "./no-select.css": "./src/no-select.css",
+    "./parts.css": "./src/parts.css"
   },
   "files": [
     "src",

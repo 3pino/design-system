@@ -178,6 +178,8 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 - `:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px }`
 - `::selection`: アクセント 35%
 - ボタン・ナビ・見出し・ラベルなどは `user-select: none; -webkit-touch-callout: none`（本文だけ選択できる）
+- 画面の文字をすべて選ばせないアプリは、`no-select.css` を読み込む（入力欄と `.selectable` だけ選べる）
+- `.card` `.row` `.pill` などの小さな汎用クラスは `parts.css`（名前がぶつかりやすいので、使うアプリだけが読み込む）
 - `-webkit-tap-highlight-color: transparent`
 
 ## 部品カタログ
@@ -198,13 +200,14 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | セグメント | `.segmented` / `-option`（`-selected`） | 地 `--surface-2` の枠、内側 4px。選択中の項目は `--bg` 地 + `--text`、他は `--text-muted`。高さ 32px・12px/600 |
 | タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベルを等分。非選択は `--nav-item`・400、選択中は `--nav-item-selected`・600（色に頼らず明るさと太さで見分ける）。`.nav-bar-side` で幅 76px の左縦並び（右線 1px） |
 | 全画面パネルの見出し | `.top-bar.panel-bar` / `-main` | 左 `--space-7`・右 `--space-4`・下 `--space-3`、下に 1px の `--border`。`-main` は残りの幅（最小高さ 34px） |
+| 画面の枠 | `.shell`（`-mobile`）/ `.shell-main` / `.app-nav-bar` | 広い画面は左に `.nav-bar-side`（幅 `--nav-side-w`）と本文の 2 列。モバイルは本文の下にナビ。下のナビの下余白は `max(env(safe-area-inset-bottom), --space-6)` |
 | ページ枠 | `.page` / `-title` / `-body` / `-headless` / `-inner` | 1 画面の枠（`ui/Page.svelte`）。`-title` は 16px/700、`-body` は残りの高さ、`-headless` は見出し無し時の上余白、`-inner` は最大幅 720px・余白 `--space-7`・縦並び |
 | バッジ | `.badge` | 高さ 18px・min-width 18px・丸・`--accent` 地・10px/700 |
 | 未読の点 | `.nav-bar-item-alert` | 9px の `--danger` 丸 + `0 0 0 2px var(--surface)` の縁取り |
 | キー表示 | `.kbd` | 枠 1px（下だけ 2px）・`--surface-2` 地・等幅 12px |
 | 区切り線 | `.divider` | `border-top: 1px solid var(--border)` |
 | 設定セクション | `.setting-section` | 上下 16px。前にセクションがあるときだけ上端に区切り線。見出し 12px/700/`--text-muted`/字間 0.06em。中身は 10px 間隔 |
-| 設定の行 | `.setting-row` | 左に名前 + 説明、右に操作。14px、間隔 12px。`.setting-row-button` で行全体が ghost ボタン |
+| 設定の行 | `.setting-row` | 左に名前 + 説明、右に操作。14px、間隔 12px。名前と操作が 1 段に入らないときだけ、操作を次の段へ回す（折り返し）。説明は名前の幅で折り返す。`.setting-row-button` で行全体が ghost ボタン（タッチでは押している間だけ色） |
 | 並べ替えリスト | `.sortable-list` / `-item` / `-body` | 行は `.sortable-list-body` が当たり判定（`cursor: grab`・`touch-action: pan-y`）。持ち上げ（`-item-lifted`）と選択（`-item-selected`）は中の `.setting-row` に影。行の移動は使う側が `transform` で行い、`transition` 180ms（ドラッグ中・離した直後は 0） |
 | 状態表示 | `.status-line`（`-muted` `-ok` `-accent` `-warn` `-error`） | アイコン + 14px/600 の 1 行。色は意味色 |
 | メニュー | `.menu` / `.menu-item`（`-danger`） | `--surface` 地・枠 1px・`--radius`・`--shadow`・padding 4px・min-width 200px。項目は padding 8×10・`--radius-sm`・間隔 10px、ホバー/押下で `--surface-2`。`:disabled` は `--text-muted`・ホバーなし（理由は `.menu-item-label` 内の `.menu-item-reason`）。`--z-menu`（背後に透明な `.menu-backdrop`） |
@@ -223,7 +226,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 - **広い画面**: 左にナビ（76px、縦並び）| メイン（`minmax(0,1fr)`）| 右パネル（任意。`minmax(320px, 420px)`、左に 1px の枠）の 3 列グリッド。
 - **モバイル**: 縦積み。ナビは下のタブバー、パネルは全画面（`position: fixed; inset: 0`、右から 0.18s でスライドイン）。
 - 変数: `--nav-side-w: 76px`、`--panel-w: 420px`。
-- セーフエリア: 上は `.top-bar`（`padding-top: calc(env(safe-area-inset-top) + 8px)`）、下は `max(14px, env(safe-area-inset-bottom))`。`viewport-fit=cover` が前提。
+- セーフエリア: 上は `.top-bar`（`padding-top: calc(env(safe-area-inset-top) + 8px)`）、下のナビは `max(env(safe-area-inset-bottom), var(--space-6))`（12px）。`viewport-fit=cover` が前提。
 - 画面の区切りは**面の色差 + 1px の `--border`**。影は使わない。
 
 ## モーション・アクセシビリティ・タッチ

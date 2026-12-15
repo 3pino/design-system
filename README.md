@@ -8,6 +8,8 @@
 | `src/base.css` | リセット、`body`、スクロール・タッチの方針 |
 | `src/components.css` | `.btn` `.toggle` `.menu` `.modal` などの部品 |
 | `src/avatar.css` | アバター（optional） |
+| `src/no-select.css` | 画面の文字を選択させない（optional。入力欄と `.selectable` だけ選べる） |
+| `src/parts.css` | `.card` `.row` `.pill` `.chip` などの小さな汎用クラス（optional） |
 | `src/index.css` | 上の 3 つをこの順に読み込む |
 | `preview.html` | 全部品の一覧（見た目の確認用） |
 | `DESIGN.md` | 方針・トークン・部品の説明 |
@@ -18,7 +20,7 @@
 
 ```sh
 # GitHub から。tag指定すべき。
-npm install github:3pino/design-system#v0.4.3
+npm install github:3pino/design-system#v0.5.0
 ```
 
 ### 2. 読み込む
@@ -26,6 +28,9 @@ npm install github:3pino/design-system#v0.4.3
 ```css
 /* アプリのエントリーポイントの CSS */
 @import '@3pino/design-system';
+/* 使うものだけ（optional） */
+@import '@3pino/design-system/no-select.css';
+@import '@3pino/design-system/parts.css';
 /* アプリ固有の上書きや追加は、このあとに書く */
 :root { --hue: 150; --font: 'Inter', system-ui, sans-serif; }
 ```
