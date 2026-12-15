@@ -1,6 +1,6 @@
 # @3pino/design-system
 
-3pino のアプリ共通のデザインシステム（純 CSS）。[disnans](https://github.com/3pino/disnans) の見た目をもとにしています。
+3pino のアプリ共通のデザインシステム（純 CSS）。[Disnans](https://github.com/3pino/disnans) の見た目をもとにしています。
 
 | ファイル | 中身 |
 | --- | --- |
