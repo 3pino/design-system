@@ -589,10 +589,12 @@
   row-gap: var(--space-3);
   font-size: var(--fs-base);
 }
-.setting-row-icon {
+.setting-row-icon,
+.setting-row-chevron {
   color: var(--text-muted);
 }
-.setting-row > .setting-row-icon {
+.setting-row > .setting-row-icon,
+.setting-row-chevron {
   flex: none;
 }
 .setting-row-info {
@@ -615,6 +617,20 @@
   justify-content: flex-end;
   gap: var(--space-4);
   margin-left: auto;
+}
+.setting-row-control-slot:empty {
+  display: none;
+}
+/* Editing mode: hide the control in place (keeping row height) and overlay the remove button on top. */
+.setting-row-control-hidden {
+  visibility: hidden;
+}
+.setting-row-delete {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  color: var(--danger);
 }
 /* 行全体を押せるボタンにした設定の行（SettingRow に onclick を渡したとき）。ghost ボタンと同じ色 */
 .setting-row-button {
