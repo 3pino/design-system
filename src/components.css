@@ -597,6 +597,16 @@
 .setting-row-chevron {
   flex: none;
 }
+/* 確認の結果の行。アイコンを、状態の色（.pill-bad・.pill-warn・.pill-ok と同じ）にする。行（.setting-row）に付ける */
+.check-bad > .setting-row-icon {
+  color: var(--danger);
+}
+.check-warn > .setting-row-icon {
+  color: var(--warning);
+}
+.check-ok > .setting-row-icon {
+  color: var(--success);
+}
 .setting-row-info {
   flex: 1 1 auto;
   min-width: 0;
