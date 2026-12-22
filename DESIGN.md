@@ -1,10 +1,12 @@
 # デザインガイド
 
+最終更新: v0.7.0
+
 3pino のアプリ共通のデザインシステムの説明です。
 
 - アイコンは [Lucide](https://lucide.dev/)（線幅 2、丸い端）。大きさは `--icon-sm` 14 / `--icon` 16 / `--icon-lg` 20 の 3 段階
 - 文言は日本語、`<html lang="ja">`
-- 見た目の確認用に `preview.html`（全部品の一覧。ライト／ダークの切り替え付き）がある
+- 見た目の確認用に `preview.html`（主な部品の一覧。システム／ライト／ダークの切り替え付き）がある
 
 ## 目次
 
@@ -30,7 +32,7 @@
 ## 使い方
 
 1. 依存に入れる（導入方法は `README.md`）。
-2. アプリの CSS の入り口で読み込む。まとめて読むか、個別に読む:
+2. アプリのエントリーポイントの CSS で読み込む。まとめて読むか、個別に読む:
    ```css
    @import '@3pino/design-system';            /* = tokens → base → components */
    /* 個別に読むなら */
@@ -44,13 +46,15 @@
    | `base.css` | リセット、`body`、スクロール・タッチの方針、フォーカスの輪郭、`prefers-reduced-motion` |
    | `components.css` | `.btn`・`.toggle`・`.menu`・`.modal` などの部品 |
 
-   `components.css` は `tokens.css` のトークンだけに依存している（直書きの色はない）。
+   任意のファイル `avatar.css`・`no-select.css`・`parts.css` は `index.css` に含まないので、使うアプリが個別に読み込む。
+
+   `components.css` が依存するのは `tokens.css` のトークンのみ（直書きの色はない）。
    **アプリごとの違いは、読み込んだあとにトークンを上書きして出す**（共有の CSS は編集しない）:
    ```css
    @import '@3pino/design-system';
    :root { --hue: 150; }   /* 色味を変える（ライト・ダーク両方に効く） */
    ```
-   色トークン（`--accent` など）そのものを上書きするときは、ダーク用のセレクタ（`:root[data-theme='dark']` と `@media` 内の `:root:not([data-theme='light'])`）のほうが詳細度が高いので、ダーク側も同じセレクタで上書きする。色以外（文字サイズ・余白・角丸・フォント）は `:root` だけでよい。
+   色トークン（`--accent` など）そのものを上書きするときは、ダーク用のセレクタ（`:root[data-theme='dark']` と `@media` 内の `:root:not([data-theme='light'])`）のほうが詳細度が高いので、ダーク側も同じセレクタで上書きする。色以外（文字サイズ・余白・角丸・フォント）は `:root` のみでよい。
 3. `<meta name="color-scheme" content="light dark" />` と `viewport` を入れる:
    ```html
    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -61,7 +65,7 @@
 
 ## カラートークン
 
-中立色は `oklch(L var(--chroma) var(--hue))`。**L（明度）だけを変える**。
+中立色は `oklch(L var(--chroma) var(--hue))`。**変えるのは L（明度）のみ**。
 
 ```css
 --hue: 248;      /* 中立色・アクセントの色相 */
@@ -139,8 +143,8 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 
 ## タイポグラフィ・形・影・余白
 
-すべてトークン（`:root`、ライト・ダーク共通）。部品の CSS は直書きの px ではなく、これらを使う。
-直書きは、部品の寸法から決まる値（`.select` の矢印の分の右 padding 32px、スライダーのつまみの margin -6px）と `letter-spacing` だけ。
+すべてトークン（`:root`、ライト・ダーク共通）。部品の CSS はこれらを使う。
+部品の寸法や位置（高さ・幅、矢印やバッジの位置など）と `letter-spacing` は直書き。
 
 ```css
 /* フォント。Web フォントは使わない（OS 標準） */
@@ -164,22 +168,22 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 
 高さの基準（直書き）: ボタン 36px / 入力欄 36px / アイコンボタン 34px / トグル 38×22 / セグメント内ボタン 32px。画面端の左右余白は `--space-7`（16px）。
 
-**タイポグラフィを変えたいとき**は、トークンの値を変えるだけでよい（例: 本文を 16px にするなら `--fs-body: 16px`）。
+**タイポグラフィを変えたいとき**は、トークンの値を変えるのみでよい（例: 本文を 16px にするなら `--fs-body: 16px`）。
 
 ## ベース設定（リセット）
 
 `src/base.css` に入っているもの。
 
 - `box-sizing: border-box`（全要素）
-- `html, body`: `height: 100%; overflow: hidden; overscroll-behavior: none`（画面全体はスクロールさせず、`.scroll` の領域だけが動く）
-- `#app`: `height: var(--app-height, 100dvh)`（モバイルでキーボードが出たときに JS で `--app-height` を `visualViewport.height` に合わせている。不要なら `100dvh` のみ）
+- `html, body`: `height: 100%; overflow: hidden; overscroll-behavior: none`（画面全体はスクロールさせず、動くのは `.scroll` の領域のみ）
+- `#app`: `height: var(--app-height, 100dvh)`（モバイルでキーボードが出たときに合わせるには、アプリ側の JS で `--app-height` を `visualViewport.height` にする。設定しなければ `100dvh`）
 - `button, input, textarea, select { font: inherit; color: inherit }`
 - `a { color: var(--accent) }`
 - `:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px }`
 - `::selection`: アクセント 35%
-- ボタン・ナビ・見出し・ラベルなどは `user-select: none; -webkit-touch-callout: none`（本文だけ選択できる）
-- 画面の文字をすべて選ばせないアプリは、`no-select.css` を読み込む（入力欄と `.selectable` だけ選べる）
-- `.card` `.row` `.pill` などの小さな汎用クラスは `parts.css`（名前がぶつかりやすいので、使うアプリだけが読み込む）
+- ボタン・ナビ・見出し・ラベルなどは `user-select: none; -webkit-touch-callout: none`（本文は選択できる）
+- 画面の文字をすべて選ばせないアプリは、`no-select.css` を読み込む（選択できるのは入力欄と `.selectable` のみ）
+- `.card` `.row` `.pill` などの小さな汎用クラスは `parts.css`（名前がぶつかりやすいので `index.css` には含まない。内容は[汎用クラス](#汎用クラスpartscss任意)）
 - `-webkit-tap-highlight-color: transparent`
 
 ## 部品カタログ
@@ -188,10 +192,10 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 
 | 部品 | クラス | 見た目の要点 |
 | --- | --- | --- |
-| アイコン | `.icon`（`.icon-sm` 14 / `.icon-md` 16 / `.icon-lg` 20） | `flex: none`（縮まない）。Lucide、線幅 2 固定。大きさは 3 段階だけ使う |
+| アイコン | `.icon`（`.icon-sm` 14 / `.icon-md` 16 / `.icon-lg` 20） | `flex: none`（縮まない）。Lucide、線幅 2 固定。使う大きさは 3 段階のみ |
 | アイコンボタン | `.icon-btn`（`.active`） | 34px 角・`--radius-sm`・背景なし・`--text-muted`。ホバーで `--hover` 地 + `--text`。`.active` は `--accent` + `--accent-soft` 地。disabled は opacity .45 |
 | ボタン | `.btn`（`.primary` `.danger` `.ghost` `.btn-icon-only`） | 高さ 36px・横 12px・枠 1px `--border`・地 `--surface-2`・font-weight 500。`.primary` は `--accent` 地 + `--on-accent` 文字、`.danger` は `--danger` 地。ホバーは `brightness(1.06)`（通常ボタンは枠が `--text-muted` に）。`.ghost` は背景も枠もなく、ホバー・フォーカスで `--hover`、押下で `--surface-2`。disabled は opacity .5 |
-| 入力欄 | `.input` / `.textarea` / `.select` | 高さ 36px（textarea は最小 80px・縦にだけ伸びる）・`--bg` 地・枠 `--border`。フォーカスで枠 `--border-focus` + 地 `--field-focus-bg`（青くしない）。エラーは `aria-invalid="true"`（枠が `--danger`）、無効は `disabled`（opacity .5） |
+| 入力欄 | `.input` / `.textarea` / `.select`（`.input-error`） | 高さ 36px（textarea は最小 80px・伸びるのは縦のみ）・`--bg` 地・枠 `--border`。フォーカスで枠 `--border-focus` + 地 `--field-focus-bg`（青くしない）。エラーは `aria-invalid="true"`（`.input` は `.input-error` も可。枠が `--danger`）、無効は `disabled`（opacity .5） |
 | 補足・エラー文 | `.field-hint` / `.field-error` | 入力欄の下の 12px。`--text-muted` / `--danger` |
 | チェック・ラジオ | `.checkbox` / `.radio` + `.check`（ラベル） | 18px。ON は `--accent` 地（チェックは `--on-accent`）。`indeterminate`・`aria-invalid`・`disabled` 対応。`<label class="check"><input type="checkbox" class="checkbox">名前</label>` |
 | 小見出し | `.field-label` | 入力欄の上に置く 12px/700 の `--text-muted` |
@@ -204,48 +208,65 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | ページ枠 | `.page` / `-title` / `-body` / `-headless` / `-inner` | 1 画面の枠（`ui/Page.svelte`）。`-title` は 16px/700、`-body` は残りの高さ、`-headless` は見出し無し時の上余白、`-inner` は最大幅 720px・余白 `--space-7`・縦並び |
 | バッジ | `.badge` | 高さ 18px・min-width 18px・丸・`--accent` 地・10px/700 |
 | 未読の点 | `.nav-bar-item-alert` | 9px の `--danger` 丸 + `0 0 0 2px var(--surface)` の縁取り |
-| キー表示 | `.kbd` | 枠 1px（下だけ 2px）・`--surface-2` 地・等幅 12px |
+| キー表示 | `.kbd` | 枠 1px（下のみ 2px）・`--surface-2` 地・等幅 12px |
 | 区切り線 | `.divider` | `border-top: 1px solid var(--border)` |
-| 設定セクション | `.setting-section` | 上下 16px。前にセクションがあるときだけ上端に区切り線。見出し 12px/700/`--text-muted`/字間 0.06em。中身は 10px 間隔 |
-| 設定の行 | `.setting-row` | 左からアイコン（任意。`.setting-row-icon`）・名前 + 説明・右の操作（`.setting-row-control`）。14px、間隔 12px。名前と操作が 1 段に入らないときだけ、操作を次の段へ回す（折り返し）。説明は名前の幅で折り返す。`.setting-row-button` で行全体が ghost ボタンになり、右端に `.setting-row-chevron`（タッチでは押している間だけ色）。確認の結果の行は、行に `.check-bad`・`.check-warn`・`.check-ok` を付けると、アイコンが `--danger`・`--warning`・`--success` の色になる |
+| 設定セクション | `.setting-section` | 上下 16px。中に `.divider.setting-section-divider` を置くと、前にセクションがあるときのみ上端に区切り線。見出し 12px/700/`--text-muted`/字間 0.06em。中身は 10px 間隔 |
+| 設定の行 | `.setting-row` | 左からアイコン（任意。`.setting-row-icon`）・名前 + 説明・右の操作（`.setting-row-control`）。14px、間隔 12px。名前と操作が 1 段に入らないときは、操作を次の段へ回す（折り返し）。説明は名前の幅で折り返す。`.setting-row-button` で行全体が ghost ボタンになり、右端に `.setting-row-chevron` を置く（タッチで色が付くのは押している間のみ）。編集モードには `.setting-row-control-hidden`（高さを保って操作を隠す）と `.setting-row-delete`（重ねて置く削除ボタン）。確認の結果の行は、行に `.check-bad`・`.check-warn`・`.check-ok` を付けると、アイコンが `--danger`・`--warning`・`--success` の色になる |
 | 並べ替えリスト | `.sortable-list` / `-item` / `-body` | 行は `.sortable-list-body` が当たり判定（`cursor: grab`・`touch-action: pan-y`）。持ち上げ（`-item-lifted`）と選択（`-item-selected`）は中の `.setting-row` に影。行の移動は使う側が `transform` で行い、`transition` 180ms（ドラッグ中・離した直後は 0） |
 | 状態表示 | `.status-line`（`-muted` `-ok` `-accent` `-warn` `-error`） | アイコン + 14px/600 の 1 行。色は意味色 |
 | メニュー | `.menu` / `.menu-item`（`-danger`） | `--surface` 地・枠 1px・`--radius`・`--shadow`・padding 4px・min-width 200px。項目は padding 8×10・`--radius-sm`・間隔 10px、ホバー/押下で `--surface-2`。`:disabled` は `--text-muted`・ホバーなし（理由は `.menu-item-label` 内の `.menu-item-reason`）。`--z-menu`（背後に透明な `.menu-backdrop`） |
 | 補完候補 | `.suggest-list` / `-item`（`-selected`） | メニューと同じ面。選択中は `--accent-soft` 地。タイトル 600、詳細は 12px `--text-muted` で省略表示 |
-| モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(420px, 100vw-32px)`・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px（`.modal-actions`） |
-| トースト | `.toasts` > `.toast`（`-error` `-text` `-action`） | 画面上部中央（幅 min(440px, 100vw-24px)）、`--surface`・枠・`--shadow`・14px。エラーは左に 3px の `--danger` 帯だけ |
-| ツールチップ | `[data-tooltip]`（`data-tooltip-pos="bottom"`） | アイコンだけのボタンの補足。ホバー（0.4s 後）かキーボードフォーカスで出る。読み上げは `aria-label`。親の `overflow` で切れるので端は下向きに |
+| モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(var(--modal-w, 420px), 100vw-32px)`・高さは `100dvh-32px` まで（超えると中でスクロール）・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px（`.modal-actions`） |
+| トースト | `.toasts` > `.toast`（`-error` `-text` `-action`） | 画面上部中央（幅 min(440px, 100vw-24px)）、`--surface`・枠・`--shadow`・14px。種類を見分けるのはエラーのみ（左に 3px の `--danger` 帯） |
+| ツールチップ | `[data-tooltip]`（`data-tooltip-pos="bottom"`） | アイコンのみのボタンの補足。ホバー（0.4s 後）かキーボードフォーカスで出る。読み上げは `aria-label`。親の `overflow` で切れるので端は下向きに |
 | スクロール領域 | `.scroll` / `.scroll-x` | `overflow-y: auto` / `overflow-x: auto`、`scrollbar-width: thin; scrollbar-color: var(--border) transparent` |
 | 回転 | `.spin` | 0.9s linear 無限 |
+| 補足の文字色 | `.muted` | `--text-muted` |
+| 読み上げ専用 | `.sr-only` | 画面に出さず、読み上げには残す |
 
 重なり順は `--z-dropdown` 20 / `--z-menu` 30 / `--z-modal` 80 / `--z-toast` 90 / `--z-tooltip` 100（`tokens.css`）。
+
+### 汎用クラス（`parts.css`、任意）
+
+`@import '@3pino/design-system/parts.css'`。
+
+| 用途 | クラス |
+| --- | --- |
+| 面 | `.card`（`-warn` `-title`） |
+| 並び | `.row`（`-wrap`）、`.grow` |
+| 文字 | `.small` `.block-title` `.empty` `.error-text` |
+| 状態 | `.pill`（`-ok` `-bad` `-warn` `-muted` `-accent`） |
+| 量 | `.bar`（`-full`。中の `div` の幅で量を表す） |
+| 入力 | `.field`（縦並び） |
+| 選択 | `.chips` / `.chip`（`-on`） |
 
 ## レイアウト
 
 - 幅の境目は **767px**（`@media (max-width: 767px)` がモバイル）。CSS 変数は `@media` の条件に使えないので、各アプリで定数として揃える。
-- **広い画面**: 左にナビ（76px、縦並び）| メイン（`minmax(0,1fr)`）| 右パネル（任意。`minmax(320px, 420px)`、左に 1px の枠）の 3 列グリッド。
-- **モバイル**: 縦積み。ナビは下のタブバー、パネルは全画面（`position: fixed; inset: 0`、右から 0.18s でスライドイン）。
+- **広い画面**: `.shell` は、左にナビ（76px、縦並び）| メイン（`minmax(0,1fr)`）の 2 列グリッド。
+- **モバイル**: `.shell-mobile` で縦積み。ナビは下のタブバー。
+- 右パネルは共通の CSS にはないので、必要なアプリが作る（幅の目安は `--panel-w`）。
 - 変数: `--nav-side-w: 76px`、`--panel-w: 420px`。
 - セーフエリア: 上は `.top-bar`（`padding-top: calc(env(safe-area-inset-top) + 8px)`）、下のナビは `max(env(safe-area-inset-bottom), var(--space-6))`（12px）。`viewport-fit=cover` が前提。
 - 画面の区切りは**面の色差 + 1px の `--border`**。影は使わない。
 
 ## モーション・アクセシビリティ・タッチ
 
-- 動きは `--dur`（0.15s）に統一。イージングは `--ease`（`ease-out`）。
+- 出現・切り替えの動きは `--dur`（0.15s）と `--ease`（`ease-out`）を基本にする（回転 0.9s、並べ替え 180ms は直書き）。
 - `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。JS の `element.animate()` を使う場合は `base.css` が効かないため、呼ぶ側で `matchMedia('(prefers-reduced-motion: reduce)').matches` を確認して省く。
 - 要素を `translate` でスライドさせる遷移では、もともと溢れていない軸（`scrollWidth <= clientWidth` / `scrollHeight <= clientHeight`）を遷移中 `overflow: hidden` で固定し、重ねる要素の寸法も `100%` や可視範囲内に収めてサブピクセル丸めを避ける（一時的なスクロールバーの出現・消滅で画面全体がガタつくのを防ぐ）。
-- ホバー表現は `@media (hover: hover)` の中だけ（タッチ操作のデバイスで押したあと明るいまま残るのを防ぐ）。`.menu-item`・`.icon-btn`・`.nav-bar-item` が該当。
-- アイコンだけのボタンには必ず `aria-label`（見える補足は `data-tooltip`）。飾りのアイコンは `aria-hidden`。
+- タッチ操作のデバイスでは押したあとも `:hover` が残るため、ホバー表現は `@media (hover: hover)` の中に書く。`.menu-item`・`.icon-btn`・`.nav-bar-item`・ツールチップが該当し、`.setting-row-button` は `(hover: none)` で打ち消す（`.btn` は未対応）。
+- アイコンのみのボタンには必ず `aria-label`（見える補足は `data-tooltip`）。飾りのアイコンは `aria-hidden`。
 - キーボードフォーカスは `:focus-visible` の 2px `--ring` 輪郭。
-- 色だけに頼らない（状態はアイコン・文言・形も併用）。
+- 色のみに頼らない（状態はアイコン・文言・形も併用）。
 - タッチ: ピンチ拡大を止める `touch-action: pan-x pan-y`、ボタン類のテキスト選択・長押しコールアウトを止める。
 
 ## 使うときのチェックリスト
 
-- [ ] `styles/` の 3 ファイルを取り込み、`color-scheme` メタを入れた
+- [ ] `@3pino/design-system`（`index.css`）を読み込み、`color-scheme` メタを入れた
 - [ ] ダークのトークンを `@media` 内と `[data-theme='dark']` の両方で更新した
 - [ ] 色は必ずトークンから使っている（直書きの色がない）
 - [ ] 新しい部品も `.part` / `.part-child` / `.part-state` の命名にした
 - [ ] 角丸は `--radius-*` のどれかに合わせた
 - [ ] ホバーは `@media (hover: hover)` に入れた
-- [ ] アイコンだけのボタンに `aria-label` を付けた
+- [ ] アイコンのみのボタンに `aria-label` を付けた

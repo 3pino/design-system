@@ -1,5 +1,7 @@
 # @3pino/design-system
 
+最終更新: v0.7.0
+
 3pino のアプリ共通のデザインシステム（純 CSS）。[Disnans](https://github.com/3pino/disnans) の見た目をもとにしています。
 
 | ファイル | 中身 |
@@ -8,10 +10,10 @@
 | `src/base.css` | リセット、`body`、スクロール・タッチの方針 |
 | `src/components.css` | `.btn` `.toggle` `.menu` `.modal` などの部品 |
 | `src/avatar.css` | アバター（optional） |
-| `src/no-select.css` | 画面の文字を選択させない（optional。入力欄と `.selectable` だけ選べる） |
+| `src/no-select.css` | 画面の文字を選択させない（optional。選択できるのは入力欄と `.selectable` のみ） |
 | `src/parts.css` | `.card` `.row` `.pill` `.chip` などの小さな汎用クラス（optional） |
-| `src/index.css` | 上の 3 つをこの順に読み込む |
-| `preview.html` | 全部品の一覧（見た目の確認用） |
+| `src/index.css` | `tokens.css`・`base.css`・`components.css` をこの順に読み込む |
+| `preview.html` | 主な部品の一覧（見た目の確認用） |
 | `DESIGN.md` | 方針・トークン・部品の説明 |
 
 ## 使い方（アプリ側）
@@ -19,7 +21,7 @@
 ### 1. 入れる
 
 ```sh
-# GitHub から。tag指定すべき。
+# GitHub から。タグを指定する
 npm install github:3pino/design-system#v0.7.0
 ```
 
@@ -28,7 +30,8 @@ npm install github:3pino/design-system#v0.7.0
 ```css
 /* アプリのエントリーポイントの CSS */
 @import '@3pino/design-system';
-/* 使うものだけ（optional） */
+/* 使うもののみ読み込む（optional） */
+@import '@3pino/design-system/avatar.css';
 @import '@3pino/design-system/no-select.css';
 @import '@3pino/design-system/parts.css';
 /* アプリ固有の上書きや追加は、このあとに書く */
@@ -49,7 +52,7 @@ Vite・webpack など、`@import` で node_modules を解決できるバンド�
 
 - ブレークポイントは **767px**（`@media (max-width: 767px)` がモバイル）。CSS 変数は `@media` の条件に使えないので、各アプリで定数として揃える。
 - アイコンは Lucide、線幅 2、大きさは 14 / 16 / 20（`.icon-sm` / `.icon-md` / `.icon-lg`）。
-- アイコンだけのボタンには `aria-label`。見える補足は `data-tooltip`。
+- アイコンのみのボタンには `aria-label`。見える補足は `data-tooltip`。
 
 ## このリポジトリを変更するとき
 
