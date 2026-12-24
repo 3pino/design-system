@@ -568,6 +568,11 @@
   width: var(--nav-side-w);
   border-top: none;
   border-right: 1px solid var(--border);
+  /* The background reaches the screen edges; the items keep clear of the safe areas.
+     A screen whose own top frame already covers the status bar sets --nav-safe-top: 0px */
+  padding-top: calc(var(--nav-safe-top, env(safe-area-inset-top, 0px)) + var(--space-2));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-2));
+  padding-left: calc(env(safe-area-inset-left, 0px) + var(--space-2));
 }
 .nav-bar.nav-bar-side .nav-bar-item {
   flex: none;
@@ -908,6 +913,72 @@
   white-space: nowrap;
 }
 
+/* Value picker (ui-kit-web Picker / Select): the look of Fixplor's folder jump, a .modal holding a .suggest-list */
+.picker > .modal {
+  /* Stay inside the safe areas; the modal is centred, so take the larger inset of each axis twice */
+  width: min(
+    var(--modal-w, 480px),
+    calc(100vw - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) - 32px)
+  );
+  max-height: calc(100dvh - 2 * max(env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) - 32px);
+}
+.picker-list.suggest-list {
+  position: static;
+  max-height: 50vh;
+  margin-top: var(--space-3);
+}
+.modal-title + .picker-list.suggest-list {
+  margin-top: 0;
+}
+/* One line per row, as in the folder jump: the name, then the muted detail */
+.picker-text {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.picker-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.picker-detail {
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-check {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+.picker-empty,
+.picker-footer {
+  margin: var(--space-3) 0 0;
+}
+.picker-footer {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+/* The closed state of Select on Android: .select drawn on a button */
+.picker-trigger {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  text-align: left;
+}
+.picker-trigger-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.picker-trigger:disabled {
+  cursor: default;
+}
+
 /* モーダルダイアログ */
 .modal-scrim {
   position: fixed;
@@ -1057,6 +1128,10 @@
 .shell:not(.shell-mobile) > .app-nav-bar {
   order: -1;
 }
+/* In landscape the camera cutout or the 3-button bar can be on the right: keep the content clear of it */
+.shell:not(.shell-mobile) {
+  padding-right: env(safe-area-inset-right, 0px);
+}
 .shell-main {
   min-width: 0;
   min-height: 0;
@@ -1064,9 +1139,11 @@
   display: flex;
   flex-direction: column;
 }
-/* 画面の下に出すナビは、端末のナビゲーションバー（Android の edge-to-edge など）の分を空け、ないときも最低限の余白を取る（左に出すときは要らない） */
+/* The bottom nav keeps the same padding as its other sides, plus the safe areas of the OS (gesture bar, or a side bar in landscape) */
 .nav-bar.app-nav-bar:not(.nav-bar-side) {
-  padding-bottom: max(env(safe-area-inset-bottom), var(--space-6));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-2));
+  padding-left: calc(env(safe-area-inset-left, 0px) + var(--space-2));
+  padding-right: calc(env(safe-area-inset-right, 0px) + var(--space-2));
 }
 
 /* Page frame (used with ui-kit-web Page.svelte) */

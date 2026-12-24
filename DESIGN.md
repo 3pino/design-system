@@ -200,9 +200,9 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | トグル | `.toggle`（`.toggle-on`） | 38×22・丸（`--radius-pill`）。OFF は `--border` 地、ON は `--accent` 地。つまみは 16px の `--bg` 色の丸で、ON で 16px 右へ（`--dur`） |
 | スライダー | `.slider` / `-input` / `-value` | トラック 4px（`--border`）、つまみ 16px の `--accent` 丸。値は 12px・等幅数字・右寄せ |
 | セグメント | `.segmented` / `-option`（`-selected`） | 地 `--surface-2` の枠、内側 4px。選択中の項目は `--bg` 地 + `--text`、他は `--text-muted`。高さ 32px・12px/600 |
-| タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベル（600）を等分。内側の余白 `--space-2`、項目の間 `--space-1`、項目の角 `--radius`。非選択は `--text-muted`、選択中は `--accent` + 項目全体に `--accent-soft` 地。高コントラスト（`forced-colors`）では選択中を `Highlight` 地にする。`.nav-bar-side` で幅 76px の左縦並び（右線 1px） |
+| タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベル（600）を等分。内側の余白は四辺とも `--space-2`（安全域は、これに足す）、項目の間 `--space-1`、項目の角 `--radius`。非選択は `--text-muted`、選択中は `--accent` + 項目全体に `--accent-soft` 地。高コントラスト（`forced-colors`）では選択中を `Highlight` 地にする。`.nav-bar-side` で左縦並び（右線 1px）。幅は 76px に左の安全域を足した `--nav-side-w` で、背景は端まで塗り、項目は上・下・左の安全域を避ける。上端の枠がステータスバーの分を取る画面は `--nav-safe-top: 0px` を指定する |
 | 全画面パネルの見出し | `.top-bar.panel-bar` / `-main` | 左 `--space-7`・右 `--space-4`・下 `--space-3`、下に 1px の `--border`。`-main` は残りの幅（最小高さ 34px） |
-| 画面の枠 | `.shell`（`-mobile`）/ `.shell-main` / `.app-nav-bar` | 広い画面は左に `.nav-bar-side`（幅 `--nav-side-w`）と本文の 2 列。モバイルは本文の下にナビ。下のナビの下余白は `max(env(safe-area-inset-bottom), --space-6)` |
+| 画面の枠 | `.shell`（`-mobile`）/ `.shell-main` / `.app-nav-bar` | 広い画面は左に `.nav-bar-side`（幅 `--nav-side-w`）と本文の 2 列。モバイルは本文の下にナビ。下のナビは `--space-2` に下（ジェスチャーバー）と左右の安全域を足す。広い画面の `.shell` は、右の安全域を空ける |
 | ページ枠 | `.page` / `-title` / `-body` / `-headless` / `-inner` | 1 画面の枠（`ui/Page.svelte`）。`-title` は 16px/700、`-body` は残りの高さ、`-headless` は見出し無し時の上余白、`-inner` は最大幅 720px・余白 `--space-7`・縦並び |
 | バッジ | `.badge` | 高さ 18px・min-width 18px・丸・`--accent` 地・10px/700 |
 | 未読の点 | `.nav-bar-item-alert` | 9px の `--danger` 丸 + 2px の縁取り（色は項目の背景。非選択は `--surface`、選択中は `--surface` に `--accent-soft` を重ねた色） |
@@ -213,6 +213,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | 並べ替えリスト | `.sortable-list` / `-item` / `-body` | 行は `.sortable-list-body` が当たり判定（`cursor: grab`・`touch-action: pan-y`）。持ち上げ（`-item-lifted`）と選択（`-item-selected`）は中の `.setting-row` に影。行の移動は使う側が `transform` で行い、`transition` 180ms（ドラッグ中・離した直後は 0） |
 | 状態表示 | `.status-line`（`-muted` `-ok` `-accent` `-warn` `-error`） | アイコン + 14px/600 の 1 行。色は意味色 |
 | メニュー | `.menu` / `.menu-item`（`-danger`） | `--surface` 地・枠 1px・`--radius`・`--shadow`・padding 4px・min-width 200px。項目は padding 8×10・`--radius-sm`・間隔 10px、ホバー/押下で `--surface-2`。`:disabled` は `--text-muted`・ホバーなし（理由は `.menu-item-label` 内の `.menu-item-reason`）。`--z-menu`（背後に透明な `.menu-backdrop`） |
+| 値の選択 | `.picker` / `-list` / `-text` / `-label` / `-detail` / `-check` / `-empty` / `-footer` / `-trigger` | ui-kit-web の `Picker`・`Select`。`.modal`（幅 480px）の中に `.suggest-list`（高さは画面の半分まで）。安全域を避ける。閉じた状態は `.select` の見た目のボタン |
 | 補完候補 | `.suggest-list` / `-item`（`-selected`） | メニューと同じ面。選択中は `--accent-soft` 地。タイトル 600、詳細は 12px `--text-muted` で省略表示 |
 | モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(var(--modal-w, 420px), 100vw-32px)`・高さは `100dvh-32px` まで（超えると中でスクロール）・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px（`.modal-actions`） |
 | トースト | `.toasts` > `.toast`（`-error` `-text` `-action`） | 画面上部中央（幅 min(440px, 100vw-24px)）、`--surface`・枠・`--shadow`・14px。種類を見分けるのはエラーのみ（左に 3px の `--danger` 帯） |
@@ -244,8 +245,8 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 - **広い画面**: `.shell` は、左にナビ（76px、縦並び）| メイン（`minmax(0,1fr)`）の 2 列グリッド。
 - **モバイル**: `.shell-mobile` で縦積み。ナビは下のタブバー。
 - 右パネルは共通の CSS にはないので、必要なアプリが作る（幅の目安は `--panel-w`）。
-- 変数: `--nav-side-w: 76px`、`--panel-w: 420px`。
-- セーフエリア: 上は `.top-bar`（`padding-top: calc(env(safe-area-inset-top) + 8px)`）、下のナビは `max(env(safe-area-inset-bottom), var(--space-6))`（12px）。`viewport-fit=cover` が前提。
+- 変数: `--nav-side-w: calc(76px + env(safe-area-inset-left, 0px))`、`--panel-w: 420px`。
+- セーフエリア: 上は `.top-bar`（`padding-top: calc(env(safe-area-inset-top) + 8px)`）、ナビは `--space-2`（4px）に OS の表示領域（`env(safe-area-inset-*)`）を足す。`viewport-fit=cover` が前提。
 - 画面の区切りは**面の色差 + 1px の `--border`**。影は使わない。
 
 ## モーション・アクセシビリティ・タッチ
