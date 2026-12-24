@@ -475,6 +475,8 @@
 .nav-bar {
   display: flex;
   flex: none;
+  gap: var(--space-1);
+  padding: var(--space-2);
   border-top: 1px solid var(--border);
   background: var(--surface);
 }
@@ -487,10 +489,11 @@
   min-width: 0;
   padding: var(--space-4) 0 var(--space-3);
   border: none;
+  border-radius: var(--radius);
   background: none;
-  color: var(--nav-item);
+  color: var(--text-muted);
   font-size: var(--fs-xs);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-semibold);
 }
 /* タッチ操作のデバイスでは、押したあとも :hover が残って選んでいない項目が明るいままになるので、ホバーできる環境だけにする */
 @media (hover: hover) {
@@ -498,10 +501,10 @@
     color: var(--text);
   }
 }
-/* 選択中は色だけでなく、明るさと太さでも見分けられるようにする */
+/* 選択中は、項目全体の背景と色で示す */
 .nav-bar .nav-bar-item.nav-bar-item-selected {
-  color: var(--nav-item-selected);
-  font-weight: var(--fw-semibold);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .nav-bar-item-icon {
   position: relative;
@@ -523,6 +526,36 @@
   background: var(--danger);
   box-shadow: 0 0 0 2px var(--surface);
 }
+/* 選択中の項目では、縁を背景の色に合わせる（先に書いた影が上。--surface の上に --accent-soft を重ねる） */
+.nav-bar-item-selected .nav-bar-item-icon > .nav-bar-item-alert {
+  box-shadow:
+    0 0 0 2px var(--accent-soft),
+    0 0 0 2px var(--surface);
+}
+/* 高コントラスト（強制カラー）では薄い背景が消えるので、システムの選択の色を使う */
+@media (forced-colors: active) {
+  .nav-bar .nav-bar-item.nav-bar-item-selected {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .nav-bar .nav-bar-item.nav-bar-item-selected:focus-visible {
+    outline-color: CanvasText;
+  }
+  .nav-bar-item-selected .nav-bar-item-icon > .nav-bar-item-badge {
+    background: HighlightText;
+    color: Highlight;
+  }
+  .nav-bar-item-icon > .nav-bar-item-alert {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: none;
+  }
+  .nav-bar-item-selected .nav-bar-item-icon > .nav-bar-item-alert {
+    background: HighlightText;
+    box-shadow: none;
+  }
+}
 .nav-bar-item-label {
   max-width: 100%;
   overflow: hidden;
@@ -533,7 +566,6 @@
 .nav-bar.nav-bar-side {
   flex-direction: column;
   width: var(--nav-side-w);
-  padding: var(--space-4) 0;
   border-top: none;
   border-right: 1px solid var(--border);
 }

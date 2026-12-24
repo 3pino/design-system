@@ -24,10 +24,6 @@
   --ring: oklch(0.45 var(--chroma) var(--hue));
   --text-muted: oklch(0.48 var(--chroma) var(--hue));
   --text: oklch(0.22 var(--chroma) var(--hue));
-  /* ナビバーの項目。色が見分けられなくても（グレースケール・色覚の違い）選択中がわかるよう、明るさを 0.2 以上離す。
-     非選択は 10px のラベルなので、--surface に対して 4.5:1 程度を保つ */
-  --nav-item: oklch(0.52 var(--chroma) var(--hue));
-  --nav-item-selected: oklch(0.32 var(--chroma-accent) var(--hue-accent));
 
   --accent: oklch(0.45 var(--chroma-accent) var(--hue-accent));
   --mention: oklch(0.45 var(--chroma-mention) var(--hue-mention));
@@ -96,7 +92,6 @@
   --fs-xl: 20px; /* 画面の大見出し */
   --fs-2xl: 24px;
   /* 太さ */
-  --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
@@ -136,8 +131,6 @@
     --ring: oklch(0.84 var(--chroma) var(--hue));
     --text-muted: oklch(0.7 var(--chroma) var(--hue));
     --text: oklch(0.93 var(--chroma) var(--hue));
-    --nav-item: oklch(0.62 var(--chroma) var(--hue));
-    --nav-item-selected: oklch(0.86 calc(var(--chroma-accent) * 0.5) var(--hue-accent));
 
     --accent: oklch(0.74 var(--chroma-accent) var(--hue-accent));
     --mention: oklch(0.74 var(--chroma-mention) var(--hue-mention));
@@ -169,8 +162,6 @@
   --ring: oklch(0.84 var(--chroma) var(--hue));
   --text-muted: oklch(0.7 var(--chroma) var(--hue));
   --text: oklch(0.93 var(--chroma) var(--hue));
-  --nav-item: oklch(0.62 var(--chroma) var(--hue));
-  --nav-item-selected: oklch(0.86 calc(var(--chroma-accent) * 0.5) var(--hue-accent));
 
   --accent: oklch(0.74 var(--chroma-accent) var(--hue-accent));
   --mention: oklch(0.74 var(--chroma-mention) var(--hue-mention));

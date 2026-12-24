@@ -90,8 +90,6 @@
 | `--ring` | 0.45 | 0.84 | キーボードフォーカスの輪郭 |
 | `--text` | 0.22 | 0.93 | 本文 |
 | `--text-muted` | 0.48 | 0.7 | 補足・アイコン・非選択 |
-| `--nav-item` | 0.52 | 0.62 | ナビバーの非選択の項目 |
-| `--nav-item-selected` | 0.32 | 0.86 | ナビバーの選択中の項目（色相は `--accent` と同じ。彩度はライトは同じ、ダークは表示できる範囲に収めるため半分）。非選択と明るさを 0.2 以上離し、色が見分けられなくてもわかるようにする |
 
 ### 意味色
 
@@ -159,7 +157,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | 種別 | トークン |
 | --- | --- |
 | 文字サイズ | `--fs-xs` 10（バッジ・ナビのラベル）/ `--fs-sm` 12（小見出し・補足・説明文）/ `--fs-base` 14（設定の行・トースト）/ `--fs-body` 15（本文）/ `--fs-lg` 16（モーダルのタイトルなど）/ `--fs-xl` 20（大見出し）/ `--fs-2xl` 24 |
-| 太さ | `--fw-regular` 400 / `--fw-medium` 500 / `--fw-semibold` 600 / `--fw-bold` 700 |
+| 太さ | `--fw-medium` 500 / `--fw-semibold` 600 / `--fw-bold` 700 |
 | 行の高さ | `--lh-tight` 1.4 / `--lh-body` 1.55（本文） |
 | 余白 | `--space-1` 2 / `-2` 4 / `-3` 6 / `-4` 8 / `-5` 10 / `-6` 12 / `-7` 16 / `-8` 24（px。gap・padding・margin 用） |
 | 角丸 | `--radius-xs` 4 / `--radius-sm` 6（ボタン・入力欄）/ `--radius` 10（メニュー・カード）/ `--radius-lg` 14（モーダル・入力カード）/ `--radius-xl` 16（吹き出し）/ `--radius-pill` 999。丸（アバター・バッジ）は `50%` |
@@ -202,12 +200,12 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | トグル | `.toggle`（`.toggle-on`） | 38×22・丸（`--radius-pill`）。OFF は `--border` 地、ON は `--accent` 地。つまみは 16px の `--bg` 色の丸で、ON で 16px 右へ（`--dur`） |
 | スライダー | `.slider` / `-input` / `-value` | トラック 4px（`--border`）、つまみ 16px の `--accent` 丸。値は 12px・等幅数字・右寄せ |
 | セグメント | `.segmented` / `-option`（`-selected`） | 地 `--surface-2` の枠、内側 4px。選択中の項目は `--bg` 地 + `--text`、他は `--text-muted`。高さ 32px・12px/600 |
-| タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベルを等分。非選択は `--nav-item`・400、選択中は `--nav-item-selected`・600（色に頼らず明るさと太さで見分ける）。`.nav-bar-side` で幅 76px の左縦並び（右線 1px） |
+| タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベル（600）を等分。内側の余白 `--space-2`、項目の間 `--space-1`、項目の角 `--radius`。非選択は `--text-muted`、選択中は `--accent` + 項目全体に `--accent-soft` 地。高コントラスト（`forced-colors`）では選択中を `Highlight` 地にする。`.nav-bar-side` で幅 76px の左縦並び（右線 1px） |
 | 全画面パネルの見出し | `.top-bar.panel-bar` / `-main` | 左 `--space-7`・右 `--space-4`・下 `--space-3`、下に 1px の `--border`。`-main` は残りの幅（最小高さ 34px） |
 | 画面の枠 | `.shell`（`-mobile`）/ `.shell-main` / `.app-nav-bar` | 広い画面は左に `.nav-bar-side`（幅 `--nav-side-w`）と本文の 2 列。モバイルは本文の下にナビ。下のナビの下余白は `max(env(safe-area-inset-bottom), --space-6)` |
 | ページ枠 | `.page` / `-title` / `-body` / `-headless` / `-inner` | 1 画面の枠（`ui/Page.svelte`）。`-title` は 16px/700、`-body` は残りの高さ、`-headless` は見出し無し時の上余白、`-inner` は最大幅 720px・余白 `--space-7`・縦並び |
 | バッジ | `.badge` | 高さ 18px・min-width 18px・丸・`--accent` 地・10px/700 |
-| 未読の点 | `.nav-bar-item-alert` | 9px の `--danger` 丸 + `0 0 0 2px var(--surface)` の縁取り |
+| 未読の点 | `.nav-bar-item-alert` | 9px の `--danger` 丸 + 2px の縁取り（色は項目の背景。非選択は `--surface`、選択中は `--surface` に `--accent-soft` を重ねた色） |
 | キー表示 | `.kbd` | 枠 1px（下のみ 2px）・`--surface-2` 地・等幅 12px |
 | 区切り線 | `.divider` | `border-top: 1px solid var(--border)` |
 | 設定セクション | `.setting-section` | 上下 16px。中に `.divider.setting-section-divider` を置くと、前にセクションがあるときのみ上端に区切り線。見出し 12px/700/`--text-muted`/字間 0.06em。中身は 10px 間隔 |
