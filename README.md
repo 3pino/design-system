@@ -1,6 +1,6 @@
 # @3pino/design-system
 
-最終更新: v0.7.0
+最終更新: v0.8.0
 
 3pino のアプリ共通のデザインシステム（純 CSS）。[Disnans](https://github.com/3pino/disnans) の見た目をもとにしています。
 
@@ -22,7 +22,7 @@
 
 ```sh
 # GitHub から。タグを指定する
-npm install github:3pino/design-system#v0.7.0
+npm install github:3pino/design-system#v0.8.0
 ```
 
 ### 2. 読み込む
