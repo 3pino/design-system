@@ -56,6 +56,7 @@ Vite・webpack など、`@import` で node_modules を解決できるバンド�
 
 ## このリポジトリを変更するとき
 
+- 一度だけ `git config core.hooksPath .githooks` を実行する（commit の前に誤字、push の前に CI の検査を動かす）
 - 色は直書きせず、必ず `tokens.css` のトークンにする。ライトとダークの両方に値を入れる（`@media` 内と `:root[data-theme='dark']` の 2 か所）。
 - 部品の命名は `.part` / `.part-child` / `.part-state`。
 - 変更したら `preview.html` をブラウザで開いて、ライト・ダークの両方を目で確認する（`npm run preview` → http://localhost:5180/preview.html）。
