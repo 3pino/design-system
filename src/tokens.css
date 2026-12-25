@@ -109,7 +109,8 @@
   --space-7: 16px;
   --space-8: 24px;
 
-  --nav-side-w: 76px;
+  /* Width of the side nav. It includes the left safe area (status bar, camera cutout or 3-button bar in landscape) */
+  --nav-side-w: calc(76px + env(safe-area-inset-left, 0px));
   --panel-w: 420px;
   /* Noto 系を先頭に（入っていれば Noto を使う） */
   --font: 'Noto Sans JP', system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',

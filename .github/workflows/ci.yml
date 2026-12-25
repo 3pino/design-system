@@ -16,3 +16,4 @@ jobs:
       - run: npx --yes -p github:3pino/works#v0.25.0 check-docs
       - run: npx --yes -p github:3pino/works#v0.25.0 check-typos
       - run: npx --yes -p github:3pino/works#v0.25.0 check-pins
+      - run: node --test

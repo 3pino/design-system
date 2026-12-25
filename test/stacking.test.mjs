@@ -1,0 +1,28 @@
+// The stacking order of the layers, read from the CSS: a picker opened from a modal must cover that modal.
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+const read = (file) => readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const tokens = read('tokens.css');
+const components = read('components.css');
+
+const token = (name) => Number(tokens.match(new RegExp(`${name}:\\s*(\\d+)`))[1]);
+
+/** The z-index of the rule whose selector is exactly `selector` */
+function zIndex(selector) {
+  const rule = components.match(new RegExp(`(?:^|\\})\\s*${selector.replace('.', '\\.')}\\s*\\{([^}]*)\\}`));
+  assert.ok(rule, `no rule for ${selector}`);
+  const value = rule[1].match(/z-index:\s*([^;]+);/)?.[1];
+  assert.ok(value, `no z-index on ${selector}`);
+  const [, name, add = '0'] = value.match(/var\((--[\w-]+)\)(?:\s*\+\s*(\d+))?/);
+  return token(name) + Number(add);
+}
+
+test('the picker is above a modal and its scrim, and below toasts', () => {
+  assert.ok(zIndex('.picker') > zIndex('.modal'));
+  assert.ok(zIndex('.picker') > zIndex('.modal-scrim'));
+  assert.ok(zIndex('.picker') < token('--z-toast'));
+  // z-index needs a positioned element to make the stacking context
+  assert.match(components, /\.picker\s*\{[^}]*position:\s*relative/);
+});
