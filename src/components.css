@@ -913,29 +913,52 @@
   white-space: nowrap;
 }
 
-/* Value picker (ui-kit-web Picker / Select): the look of Fixplor's folder jump, a .modal holding a .suggest-list */
-/* A picker can be opened from inside a modal: its scrim and dialog go above that modal (and below toasts) */
+/* Value picker (ui-kit-web Select on Android): a .menu that opens next to its field, like any other menu button */
+/* The layer on body: above a modal (the field can be in one) and below toasts. It covers the safe area, and the menu
+   stays inside it (Select measures the layer) */
 .picker {
-  position: relative;
+  position: fixed;
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
+    env(safe-area-inset-left, 0px);
   z-index: calc(var(--z-modal) + 2);
 }
-.picker > .modal {
-  /* Stay inside the safe areas; the modal is centred, so take the larger inset of each axis twice */
-  width: min(
-    var(--modal-w, 480px),
-    calc(100vw - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) - 32px)
-  );
-  max-height: calc(100dvh - 2 * max(env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) - 32px);
+/* A box over the field: the menu hangs from it, as from the button of any other menu */
+.picker-anchor {
+  position: fixed;
 }
-.picker-list.suggest-list {
-  position: static;
+.picker-anchor > .picker-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  /* At least as wide as the field, and never wider than the safe area */
+  min-width: min(max(100%, 12em), calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 16px));
+  max-width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px) - 16px);
   max-height: 50vh;
-  margin-top: var(--space-3);
 }
-.modal-title + .picker-list.suggest-list {
-  margin-top: 0;
+/* A field on the right half: the right edges line up */
+.picker-anchor-end > .picker-menu {
+  left: auto;
+  right: 0;
 }
-/* One line per row, as in the folder jump: the name, then the muted detail */
+.picker-menu > .picker-search {
+  flex: none;
+  margin-bottom: var(--space-2);
+}
+.picker-menu > .picker-list {
+  min-height: 0;
+}
+/* The row the keyboard is on (at first, the current value) */
+.picker-menu .menu-item.picker-active {
+  background: var(--accent-soft);
+}
+/* Inside the row, so that the scrolling list does not cut the ring */
+.picker-menu .menu-item:focus-visible {
+  outline-offset: -2px;
+}
+/* One line per row: the name, then the muted detail */
 .picker-text {
   display: flex;
   align-items: center;
@@ -960,13 +983,9 @@
   flex: none;
   color: var(--accent);
 }
-.picker-empty,
-.picker-footer {
-  margin: var(--space-3) 0 0;
-}
-.picker-footer {
-  color: var(--text-muted);
-  font-size: var(--fs-sm);
+.picker-empty {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
 }
 /* The closed state of Select on Android: .select drawn on a button */
 .picker-trigger {

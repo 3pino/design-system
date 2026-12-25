@@ -1,4 +1,4 @@
-// The stacking order of the layers, read from the CSS: a picker opened from a modal must cover that modal.
+// The stacking order of the layers, read from the CSS: the list of a Select opened from a modal must cover that modal.
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,5 +24,10 @@ test('the picker is above a modal and its scrim, and below toasts', () => {
   assert.ok(zIndex('.picker') > zIndex('.modal-scrim'));
   assert.ok(zIndex('.picker') < token('--z-toast'));
   // z-index needs a positioned element to make the stacking context
-  assert.match(components, /\.picker\s*\{[^}]*position:\s*relative/);
+  assert.match(components, /\.picker\s*\{[^}]*position:\s*fixed/);
+});
+
+test('the picker layer covers the safe area, which its menu stays inside', () => {
+  const rule = components.match(/\.picker\s*\{([^}]*)\}/)[1];
+  for (const side of ['top', 'right', 'bottom', 'left']) assert.match(rule, new RegExp(`env\\(safe-area-inset-${side}`));
 });
