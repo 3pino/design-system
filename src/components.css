@@ -914,6 +914,11 @@
 }
 
 /* Value picker (ui-kit-web Picker / Select): the look of Fixplor's folder jump, a .modal holding a .suggest-list */
+/* A picker can be opened from inside a modal: its scrim and dialog go above that modal (and below toasts) */
+.picker {
+  position: relative;
+  z-index: calc(var(--z-modal) + 2);
+}
 .picker > .modal {
   /* Stay inside the safe areas; the modal is centred, so take the larger inset of each axis twice */
   width: min(
