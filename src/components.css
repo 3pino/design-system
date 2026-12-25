@@ -927,8 +927,10 @@
   position: fixed;
 }
 .picker-anchor > .picker-menu {
+  /* Close to the field, below and above (Menu reads it too) */
+  --menu-gap: 2px;
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + var(--menu-gap));
   left: 0;
   display: flex;
   flex-direction: column;
