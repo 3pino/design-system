@@ -1,6 +1,6 @@
 # デザインガイド
 
-最終更新: v0.10.0
+最終更新: v0.10.1
 
 3pino のアプリ共通のデザインシステムの説明です。
 
@@ -200,7 +200,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | トグル | `.toggle`（`.toggle-on`） | 38×22・丸（`--radius-pill`）。OFF は `--border` 地、ON は `--accent` 地。つまみは 16px の `--bg` 色の丸で、ON で 16px 右へ（`--dur`） |
 | スライダー | `.slider` / `-input` / `-value` | トラック 4px（`--border`）、つまみ 16px の `--accent` 丸。値は 12px・等幅数字・右寄せ |
 | セグメント | `.segmented` / `-option`（`-selected`） | 地 `--surface-2` の枠、内側 4px。選択中の項目は `--bg` 地 + `--text`、他は `--text-muted`。高さ 32px・12px/600 |
-| タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベル（600）を等分。内側の余白は四辺とも `--space-2`（安全域は、これに足す）、項目の間 `--space-1`、項目の角 `--radius`。非選択は `--text-muted`、選択中は `--accent` + 項目全体に `--accent-soft` 地。高コントラスト（`forced-colors`）では選択中を `Highlight` 地にする。`.nav-bar-side` で左縦並び（右線 1px）。幅は 76px に左の安全域を足した `--nav-side-w` で、背景は端まで塗り、項目は上・下・左の安全域を避ける。上端の枠がステータスバーの分を取る画面は `--nav-safe-top: 0px` を指定する |
+| タブバー | `.nav-bar` / `-indicator` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベル（600）を等分。内側の余白は四辺とも `--space-2`（安全域は、これに足す）、項目の間 `--space-1`、項目の角 `--radius`。非選択は `--text-muted`、選択中は `--accent` + 項目全体に `--accent-soft` 地。選択の背景は、`.nav-bar-indicator`（ナビの最初の要素。`-on`）があるときはその要素が描き、押した項目まで滑る（`-ready`。220ms）。要素が無ければ項目の背景のまま。高コントラスト（`forced-colors`）では滑らせず、選択中の項目を `Highlight` 地にする。`.nav-bar-side` で左縦並び（右線 1px）。幅は 76px に左の安全域を足した `--nav-side-w` で、背景は端まで塗り、項目は上・下・左の安全域を避ける。上端の枠がステータスバーの分を取る画面は `--nav-safe-top: 0px` を指定する |
 | 全画面パネルの見出し | `.top-bar.panel-bar` / `-main` | 左 `--space-7`・右 `--space-4`・下 `--space-3`、下に 1px の `--border`。`-main` は残りの幅（最小高さ 34px） |
 | 画面の枠 | `.shell`（`-mobile`）/ `.shell-main` / `.app-nav-bar` | 広い画面は左に `.nav-bar-side`（幅 `--nav-side-w`）と本文の 2 列。モバイルは本文の下にナビ。下のナビは `--space-2` に下（ジェスチャーバー）と左右の安全域を足す。広い画面の `.shell` は、右の安全域を空ける |
 | ページ枠 | `.page` / `-title` / `-body` / `-headless` / `-inner` | 1 画面の枠（`ui/Page.svelte`）。`-title` は 16px/700、`-body` は残りの高さ、`-headless` は見出し無し時の上余白、`-inner` は最大幅 720px・余白 `--space-7`・縦並び |
@@ -211,7 +211,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | 設定セクション | `.setting-section` | 上下 16px。中に `.divider.setting-section-divider` を置くと、前にセクションがあるときのみ上端に区切り線。見出し 12px/700/`--text-muted`/字間 0.06em。中身は 10px 間隔 |
 | 設定の行 | `.setting-row` | 左からアイコン（任意。`.setting-row-icon`）・名前 + 説明・右の操作（`.setting-row-control`）。14px、間隔 12px。名前と操作が 1 段に入らないときは、操作を次の段へ回す（折り返し）。説明は名前の幅で折り返す。`.setting-row-button` で行全体が ghost ボタンになり、右端に `.setting-row-chevron` を置く（タッチで色が付くのは押している間のみ）。編集モードには `.setting-row-control-hidden`（高さを保って操作を隠す）と `.setting-row-delete`（重ねて置く削除ボタン）。確認の結果の行は、行に `.check-bad`・`.check-warn`・`.check-ok` を付けると、アイコンが `--danger`・`--warning`・`--success` の色になる |
 | 並べ替えリスト | `.sortable-list` / `-item` / `-body` | 行は `.sortable-list-body` が当たり判定（`cursor: grab`・`touch-action: pan-y`）。持ち上げ（`-item-lifted`）と選択（`-item-selected`）は中の `.setting-row` に影。行の移動は使う側が `transform` で行い、`transition` 180ms（ドラッグ中・離した直後は 0） |
-| 状態表示 | `.status-line`（`-muted` `-ok` `-accent` `-warn` `-error`） | アイコン + 14px/600 の 1 行。色は意味色 |
+| 状態表示 | `.status-line`（`-muted` `-ok` `-accent` `-warn` `-error` `-busy`） | アイコン + 14px/600 の 1 行。色は意味色。`-busy` は `--loader-delay` の後に出す |
 | メニュー | `.menu` / `.menu-item`（`-danger`） | `--surface` 地・枠 1px・`--radius`・`--shadow`・padding 4px・min-width 200px。項目は padding 8×10・`--radius-sm`・間隔 10px、ホバー/押下で `--surface-2`。`:disabled` は `--text-muted`・ホバーなし（理由は `.menu-item-label` 内の `.menu-item-reason`）。`--z-menu`（背後に透明な `.menu-backdrop`） |
 | 値の選択 | `.picker` / `-anchor` / `-menu` / `-search` / `-list` / `-text` / `-label` / `-detail` / `-check` / `-active` / `-empty` / `-trigger` | ui-kit-web の `Select`（Android）。閉じた状態は `.select` の見た目のボタン。開くと、欄のすぐ近くに `.menu` を出す。`.picker` は `body` の直下の安全域いっぱいの層で、モーダルより上でトーストより下。`.picker-anchor` は欄に重ねた箱で、メニューはその 2px 下（入りきらなければ 2px 上）。すき間は `.picker-menu` の `--menu-gap`。横は左端（画面の右寄りの欄は右端 `.picker-anchor-end`）をそろえる。幅は欄以上（12em 以上）で安全域の内側まで、高さは画面の半分までで `.picker-list` がスクロールする。今の値は右端の印。上下キーなどで指している行（開いたときは今の値）は `.picker-active` で `--accent-soft` 地 |
 | 補完候補 | `.suggest-list` / `-item`（`-selected`） | メニューと同じ面。選択中は `--accent-soft` 地。タイトル 600、詳細は 12px `--text-muted` で省略表示 |
@@ -220,6 +220,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | ツールチップ | `[data-tooltip]`（`data-tooltip-pos="bottom"`） | アイコンのみのボタンの補足。ホバー（0.4s 後）かキーボードフォーカスで出る。読み上げは `aria-label`。親の `overflow` で切れるので端は下向きに |
 | スクロール領域 | `.scroll` / `.scroll-x` | `overflow-y: auto` / `overflow-x: auto`、`scrollbar-width: thin; scrollbar-color: var(--border) transparent` |
 | 回転 | `.spin` | 0.9s linear 無限 |
+| 読み込み中・処理中 | `.loader`（`.loader-center`） / `.loader-icon` | Lucide の `loader-circle` が回る。画面に文字は出さず、読み上げの名前は中の `.sr-only`。`--loader-delay`（既定 200ms）のあいだは出さない。行の中はそのまま、画面や領域の中央は `.loader-center`（`--text-muted`。`.page-inner` の中身がこれのみなら画面の中央）。ボタンは `.btn-busy` / `.icon-btn-busy` で中身の上に重ねる（幅は変わらない） |
 | 補足の文字色 | `.muted` | `--text-muted` |
 | 読み上げ専用 | `.sr-only` | 画面に出さず、読み上げには残す |
 
@@ -251,8 +252,9 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 
 ## モーション・アクセシビリティ・タッチ
 
-- 出現・切り替えの動きは `--dur`（0.15s）と `--ease`（`ease-out`）を基本にする（回転 0.9s、並べ替え 180ms は直書き）。
-- `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。JS の `element.animate()` を使う場合は `base.css` が効かないため、呼ぶ側で `matchMedia('(prefers-reduced-motion: reduce)').matches` を確認して省く。
+- 出現・切り替えの動きは `--dur`（0.15s）と `--ease`（`ease-out`）を基本にする（回転 0.9s、並べ替え 180ms、ナビの選択 220ms（文字の色は 160ms）は直書き）。
+- 読み込み中・処理中は `.loader` にそろえ、「読み込み中」などの文字は出さない。文字を添えるのは、アイコンのみでは何をしているか分からないとき（ダウンロードの割合、時間のかかる処理）のみで、`.status-line-busy` を使う。
+- `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。`.loader` のみは、回さずにゆっくり濃淡を変える。JS の `element.animate()` を使う場合は `base.css` が効かないため、呼ぶ側で `matchMedia('(prefers-reduced-motion: reduce)').matches` を確認して省く。
 - 要素を `translate` でスライドさせる遷移では、もともと溢れていない軸（`scrollWidth <= clientWidth` / `scrollHeight <= clientHeight`）を遷移中 `overflow: hidden` で固定し、重ねる要素の寸法も `100%` や可視範囲内に収めてサブピクセル丸めを避ける（一時的なスクロールバーの出現・消滅で画面全体がガタつくのを防ぐ）。
 - タッチ操作のデバイスでは押したあとも `:hover` が残るため、ホバー表現は `@media (hover: hover)` の中に書く。`.menu-item`・`.icon-btn`・`.nav-bar-item`・ツールチップが該当し、`.setting-row-button` は `(hover: none)` で打ち消す（`.btn` は未対応）。
 - アイコンのみのボタンには必ず `aria-label`（見える補足は `data-tooltip`）。飾りのアイコンは `aria-hidden`。
