@@ -1,6 +1,6 @@
 {
   "name": "@3pino/design-system",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "3pino のアプリ共通のデザインシステム（CSS トークン・ベース・部品）",
   "license": "MIT",
   "type": "module",
