@@ -470,7 +470,7 @@
 }
 
 /* ナビバー。
-   <nav class="nav-bar"><button class="nav-bar-item"><span class="nav-bar-item-icon">svg + .nav-bar-item-badge</span>
+   <nav class="nav-bar"><span class="nav-bar-indicator"></span><button class="nav-bar-item"><span class="nav-bar-item-icon">svg + .nav-bar-item-badge</span>
    <span class="nav-bar-item-label">…</span></button>…</nav> */
 .nav-bar {
   display: flex;
@@ -532,9 +532,51 @@
     0 0 0 2px var(--accent-soft),
     0 0 0 2px var(--surface);
 }
-/* 高コントラスト（強制カラー）では薄い背景が消えるので、システムの選択の色を使う */
+/* 選択の背景は、押した項目まで滑って移る。.nav-bar-indicator（ナビの最初の要素）を ui-kit-web の NavBar が選択中の項目に重ね、
+   -on のあいだは、項目の背景の代わりになる。要素か -on が無ければ（古い部品、選択なし）、項目の背景のまま。
+   大きさは --nav-indicator-w / -h、位置は transform。-ready のあいだは transform の変化が滑る（最初の表示では付いていない） */
+:where(.nav-bar) {
+  position: relative;
+}
+.nav-bar-indicator {
+  display: none;
+}
+.nav-bar-indicator.nav-bar-indicator-on {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--nav-indicator-w);
+  height: var(--nav-indicator-h);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+/* 項目は indicator の上に描く */
+.nav-bar .nav-bar-indicator-on ~ .nav-bar-item {
+  position: relative;
+}
+.nav-bar .nav-bar-indicator-on ~ .nav-bar-item.nav-bar-item-selected {
+  background: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-bar-indicator.nav-bar-indicator-ready {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .nav-bar .nav-bar-indicator-on ~ .nav-bar-item {
+    transition: color 160ms ease-out;
+  }
+}
+/* 高コントラスト（強制カラー）では薄い背景が消えるので、システムの選択の色を使う。背景は滑らせず、項目に付ける */
 @media (forced-colors: active) {
-  .nav-bar .nav-bar-item.nav-bar-item-selected {
+  .nav-bar .nav-bar-indicator.nav-bar-indicator-on {
+    display: none;
+  }
+  .nav-bar .nav-bar-indicator-on ~ .nav-bar-item {
+    transition: none;
+  }
+  .nav-bar .nav-bar-item.nav-bar-item-selected,
+  .nav-bar .nav-bar-indicator-on ~ .nav-bar-item.nav-bar-item-selected {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;

@@ -1,6 +1,6 @@
 # デザインガイド
 
-最終更新: v0.10.0
+最終更新: v0.10.1
 
 3pino のアプリ共通のデザインシステムの説明です。
 
@@ -200,7 +200,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | トグル | `.toggle`（`.toggle-on`） | 38×22・丸（`--radius-pill`）。OFF は `--border` 地、ON は `--accent` 地。つまみは 16px の `--bg` 色の丸で、ON で 16px 右へ（`--dur`） |
 | スライダー | `.slider` / `-input` / `-value` | トラック 4px（`--border`）、つまみ 16px の `--accent` 丸。値は 12px・等幅数字・右寄せ |
 | セグメント | `.segmented` / `-option`（`-selected`） | 地 `--surface-2` の枠、内側 4px。選択中の項目は `--bg` 地 + `--text`、他は `--text-muted`。高さ 32px・12px/600 |
-| タブバー | `.nav-bar` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベル（600）を等分。内側の余白は四辺とも `--space-2`（安全域は、これに足す）、項目の間 `--space-1`、項目の角 `--radius`。非選択は `--text-muted`、選択中は `--accent` + 項目全体に `--accent-soft` 地。高コントラスト（`forced-colors`）では選択中を `Highlight` 地にする。`.nav-bar-side` で左縦並び（右線 1px）。幅は 76px に左の安全域を足した `--nav-side-w` で、背景は端まで塗り、項目は上・下・左の安全域を避ける。上端の枠がステータスバーの分を取る画面は `--nav-safe-top: 0px` を指定する |
+| タブバー | `.nav-bar` / `-indicator` / `-item`（`-selected`） | 下タブ: 上線 1px、地 `--surface`、アイコン + 10px ラベル（600）を等分。内側の余白は四辺とも `--space-2`（安全域は、これに足す）、項目の間 `--space-1`、項目の角 `--radius`。非選択は `--text-muted`、選択中は `--accent` + 項目全体に `--accent-soft` 地。選択の背景は、`.nav-bar-indicator`（ナビの最初の要素。`-on`）があるときはその要素が描き、押した項目まで滑る（`-ready`。220ms）。要素が無ければ項目の背景のまま。高コントラスト（`forced-colors`）では滑らせず、選択中の項目を `Highlight` 地にする。`.nav-bar-side` で左縦並び（右線 1px）。幅は 76px に左の安全域を足した `--nav-side-w` で、背景は端まで塗り、項目は上・下・左の安全域を避ける。上端の枠がステータスバーの分を取る画面は `--nav-safe-top: 0px` を指定する |
 | 全画面パネルの見出し | `.top-bar.panel-bar` / `-main` | 左 `--space-7`・右 `--space-4`・下 `--space-3`、下に 1px の `--border`。`-main` は残りの幅（最小高さ 34px） |
 | 画面の枠 | `.shell`（`-mobile`）/ `.shell-main` / `.app-nav-bar` | 広い画面は左に `.nav-bar-side`（幅 `--nav-side-w`）と本文の 2 列。モバイルは本文の下にナビ。下のナビは `--space-2` に下（ジェスチャーバー）と左右の安全域を足す。広い画面の `.shell` は、右の安全域を空ける |
 | ページ枠 | `.page` / `-title` / `-body` / `-headless` / `-inner` | 1 画面の枠（`ui/Page.svelte`）。`-title` は 16px/700、`-body` は残りの高さ、`-headless` は見出し無し時の上余白、`-inner` は最大幅 720px・余白 `--space-7`・縦並び |
@@ -251,7 +251,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 
 ## モーション・アクセシビリティ・タッチ
 
-- 出現・切り替えの動きは `--dur`（0.15s）と `--ease`（`ease-out`）を基本にする（回転 0.9s、並べ替え 180ms は直書き）。
+- 出現・切り替えの動きは `--dur`（0.15s）と `--ease`（`ease-out`）を基本にする（回転 0.9s、並べ替え 180ms、ナビの選択 220ms（文字の色は 160ms）は直書き）。
 - `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。JS の `element.animate()` を使う場合は `base.css` が効かないため、呼ぶ側で `matchMedia('(prefers-reduced-motion: reduce)').matches` を確認して省く。
 - 要素を `translate` でスライドさせる遷移では、もともと溢れていない軸（`scrollWidth <= clientWidth` / `scrollHeight <= clientHeight`）を遷移中 `overflow: hidden` で固定し、重ねる要素の寸法も `100%` や可視範囲内に収めてサブピクセル丸めを避ける（一時的なスクロールバーの出現・消滅で画面全体がガタつくのを防ぐ）。
 - タッチ操作のデバイスでは押したあとも `:hover` が残るため、ホバー表現は `@media (hover: hover)` の中に書く。`.menu-item`・`.icon-btn`・`.nav-bar-item`・ツールチップが該当し、`.setting-row-button` は `(hover: none)` で打ち消す（`.btn` は未対応）。
