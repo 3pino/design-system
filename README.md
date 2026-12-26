@@ -1,6 +1,6 @@
 # @3pino/design-system
 
-最終更新: v0.10.0
+最終更新: v0.10.1
 
 3pino のアプリ共通のデザインシステム（純 CSS）。[Disnans](https://github.com/3pino/disnans) の見た目をもとにしています。
 
@@ -22,7 +22,7 @@
 
 ```sh
 # GitHub から。タグを指定する
-npm install github:3pino/design-system#v0.10.0
+npm install github:3pino/design-system#v0.10.1
 ```
 
 ### 2. 読み込む
@@ -48,7 +48,7 @@ Vite・webpack など、`@import` で node_modules を解決できるバンド�
 
 詳しくは [`DESIGN.md`](DESIGN.md)。
 
-## 決まりごと
+## ルール
 
 - ブレークポイントは **767px**（`@media (max-width: 767px)` がモバイル）。CSS 変数は `@media` の条件に使えないので、各アプリで定数として揃える。
 - アイコンは Lucide、線幅 2、大きさは 14 / 16 / 20（`.icon-sm` / `.icon-md` / `.icon-lg`）。
