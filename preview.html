@@ -184,11 +184,21 @@
                 <hr class="divider setting-section-divider" />
                 <h3 class="setting-section-title">状態</h3>
                 <p class="status-line status-line-ok">最新です</p>
-                <p class="status-line status-line-accent">確認中…</p>
+                <p class="status-line status-line-muted status-line-busy"><span class="loader" aria-hidden="true"><svg class="icon loader-icon spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg></span>ダウンロード中 40%</p>
+                <p class="status-line status-line-accent">新しいバージョンがあります</p>
                 <p class="status-line status-line-warn">注意が必要です</p>
                 <p class="status-line status-line-error">更新できませんでした</p>
                 <p class="status-line status-line-muted">未確認</p>
               </div>
+            </div>
+          </section>
+
+          <section>
+            <h2>読み込み中（行の中 / 中央 / ボタン）</h2>
+            <div class="row">
+              <span class="loader" role="status"><svg class="icon loader-icon spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span class="sr-only">読み込み中</span></span>
+              <div class="frame" style="display: flex; width: 160px"><span class="loader loader-center" role="status"><svg class="icon loader-icon spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg><span class="sr-only">読み込み中</span></span></div>
+              <button class="btn primary btn-busy" aria-busy="true" disabled>保存<span class="loader" aria-hidden="true"><svg class="icon loader-icon spin" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg></span></button>
             </div>
           </section>
 
