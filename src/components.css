@@ -1169,8 +1169,25 @@
 }
 .modal-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-4);
+}
+/* モーダルの中で入力欄を縦に並べる。<form class="modal-form"><div class="field">見出しと欄</div>…<div class="modal-actions">…</div></form> */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.modal-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.modal-form .field-label,
+.modal-form .field-hint,
+.modal-form .field-error {
+  margin: 0;
 }
 @keyframes modal-fade {
   from {
