@@ -1,6 +1,6 @@
 # デザインガイド
 
-最終更新: v0.11.0
+最終更新: v0.12.0
 
 3pino のアプリ共通のデザインシステムの説明です。
 
@@ -215,7 +215,8 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | メニュー | `.menu` / `.menu-item`（`-danger`） | `--surface` 地・枠 1px・`--radius`・`--shadow`・padding 4px・min-width 200px。項目は padding 8×10・`--radius-sm`・間隔 10px、ホバー/押下で `--surface-2`。`:disabled` は `--text-muted`・ホバーなし（理由は `.menu-item-label` 内の `.menu-item-reason`）。`--z-menu`（背後に透明な `.menu-backdrop`） |
 | 値の選択 | `.picker` / `-anchor` / `-menu` / `-search` / `-list` / `-text` / `-label` / `-detail` / `-check` / `-active` / `-empty` / `-trigger` | ui-kit-web の `Select`（Android）。閉じた状態は `.select` の見た目のボタン。開くと、欄のすぐ近くに `.menu` を出す。`.picker` は `body` の直下の安全域いっぱいの層で、モーダルより上でトーストより下。`.picker-anchor` は欄に重ねた箱で、メニューはその 2px 下（入りきらなければ 2px 上）。すき間は `.picker-menu` の `--menu-gap`。横は左端（画面の右寄りの欄は右端 `.picker-anchor-end`）をそろえる。幅は欄以上（12em 以上）で安全域の内側まで、高さは画面の半分までで `.picker-list` がスクロールする。今の値は右端の印。上下キーなどで指している行（開いたときは今の値）は `.picker-active` で `--accent-soft` 地 |
 | 補完候補 | `.suggest-list` / `-item`（`-selected`） | メニューと同じ面。選択中は `--accent-soft` 地。タイトル 600、詳細は 12px `--text-muted` で省略表示 |
-| モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(var(--modal-w, 420px), 100vw-32px)`・高さは `100dvh-32px` まで（超えると中でスクロール）・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px（`.modal-actions`） |
+| モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(var(--modal-w, 420px), 100vw-32px)`・高さは `100dvh-32px` まで（超えると中でスクロール）・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px で、入りきらなければ折り返す（`.modal-actions`） |
+| モーダルの入力欄 | `.modal-form`（`.field`） | 縦並び・間隔 8px。見出し（`.field-label`）と欄は `.field` にまとめる（間隔 4px）。下に置く `.field-hint` / `.field-error` も同じ間隔。`parts.css` は不要 |
 | トースト | `.toasts` > `.toast`（`-error` `-text` `-action`） | 画面上部中央（幅 min(440px, 100vw-24px)）、`--surface`・枠・`--shadow`・14px。種類を見分けるのはエラーのみ（左に 3px の `--danger` 帯） |
 | ツールチップ | `[data-tooltip]`（`data-tooltip-pos="bottom"`） | アイコンのみのボタンの補足。ホバー（0.4s 後）かキーボードフォーカスで出る。読み上げは `aria-label`。親の `overflow` で切れるので端は下向きに |
 | スクロール領域 | `.scroll` / `.scroll-x` | `overflow-y: auto` / `overflow-x: auto`、`scrollbar-width: thin; scrollbar-color: var(--border) transparent` |
