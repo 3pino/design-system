@@ -132,9 +132,11 @@
             <div class="col" style="max-width: 440px">
               <div class="toast" style="animation: none"><span class="toast-text">保存しました</span><button class="toast-action">元に戻す</button><button class="icon-btn" aria-label="閉じる">✕</button></div>
               <div class="toast toast-error" style="animation: none"><span class="toast-text">送信できませんでした</span><button class="icon-btn" aria-label="閉じる">✕</button></div>
-              <div class="row" style="padding-top: 28px">
-                <button class="icon-btn" data-tooltip="コピー" aria-label="コピー">⧉</button>
-                <button class="icon-btn" data-tooltip="削除（下向き）" data-tooltip-pos="bottom" aria-label="削除">🗑</button>
+              <div class="row" style="padding: var(--space-2) 0 var(--space-4)">
+                <div class="tooltip" data-side="top" style="position: relative; animation: none"><div class="tooltip-content tooltip-text">コピー</div><span class="tooltip-arrow"></span></div>
+                <div class="tooltip" data-side="bottom" style="position: relative; animation: none"><div class="tooltip-content">検索 <kbd class="kbd">Ctrl</kbd> <kbd class="kbd">F</kbd></div><span class="tooltip-arrow"></span></div>
+              </div>
+              <div class="row">
                 <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
                 <svg class="icon icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>
                 <svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></svg>

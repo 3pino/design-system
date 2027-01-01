@@ -27,6 +27,12 @@ test('the picker is above a modal and its scrim, and below toasts', () => {
   assert.match(components, /\.picker\s*\{[^}]*position:\s*fixed/);
 });
 
+test('a tooltip is above everything else, placed against the window', () => {
+  assert.ok(zIndex('.tooltip') > token('--z-toast'));
+  assert.ok(zIndex('.tooltip') > zIndex('.modal'));
+  assert.match(components, /\.tooltip\s*\{[^}]*position:\s*fixed/);
+});
+
 test('the picker layer covers the safe area, which its menu stays inside', () => {
   const rule = components.match(/\.picker\s*\{([^}]*)\}/)[1];
   for (const side of ['top', 'right', 'bottom', 'left']) assert.match(rule, new RegExp(`env\\(safe-area-inset-${side}`));
