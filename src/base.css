@@ -34,7 +34,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 高さは app-kit-web の core/viewport が、キーボードを出したときの見えている高さ（visualViewport）に合わせる */
+/* キーボードを出したときの見えている高さ（visualViewport）にスクリプトで合わせられるように、--app-height があればその高さにする */
 #app {
   height: 100%;
   height: var(--app-height, 100dvh);
@@ -54,7 +54,7 @@ button {
 }
 
 /* ボタンやナビ、見出しは、文字が選択されたり、長押しでコールアウトが出たりしないようにする。
-   メッセージ本文などの文章は選択できるままにする */
+   本文などの文章は選択できるままにする */
 h1,
 h2,
 h3,

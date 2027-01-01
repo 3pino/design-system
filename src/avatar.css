@@ -1,6 +1,6 @@
 /* アバター（任意。index.css には含まない）。画像は .avatar、画像がないときは .avatar-initials。
    <span class="avatar avatar-initials" style="--h: 210; width: 36px; height: 36px; font-size: 15px">山</span>
-   --h（色相 0–360）は、ID などから各アプリが決める（ハッシュは CSS では書けない）。 */
+   --h（色相 0–360）は要素に指定する（ID などから決めるハッシュは CSS では書けない）。 */
 .avatar {
   flex: none;
   display: block;
