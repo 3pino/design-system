@@ -1,6 +1,6 @@
 /* 共通の部品。tokens.cssだけに依存する */
 
-/* アイコン（components/ui/Icon.svelte、ui.icon）。並べたときに縮まないようにする */
+/* アイコン（ui-kit-web の Icon）。並べたときに縮まないようにする */
 .icon {
   flex: none;
 }
@@ -465,7 +465,7 @@
   cursor: default;
 }
 
-/* 範囲のスライダー。<div class="slider"><input type="range" class="slider-input"><span class="slider-value">50%</span></div>（ui/Slider.svelte） */
+/* 範囲のスライダー。<div class="slider"><input type="range" class="slider-input"><span class="slider-value">50%</span></div>（ui-kit-web の Slider） */
 .slider {
   display: flex;
   align-items: center;
@@ -603,7 +603,7 @@
   top: -5px;
   left: 14px;
 }
-/* 新しいものがあることを示す小さな丸い点（色は --danger）。読み上げ用の文言は aria-label（ui/NavBar.svelte） */
+/* 新しいものがあることを示す小さな丸い点（色は --danger）。読み上げ用の文言は aria-label（ui-kit-web の NavBar） */
 .nav-bar-item-icon > .nav-bar-item-alert {
   position: absolute;
   top: -2px;
@@ -621,7 +621,7 @@
     0 0 0 2px var(--surface);
 }
 /* 選択の背景は、押した項目まで滑って移る。.nav-bar-indicator（ナビの最初の要素）を ui-kit-web の NavBar が選択中の項目に重ね、
-   -on のあいだは、項目の背景の代わりになる。要素か -on が無ければ（古い部品、選択なし）、項目の背景のまま。
+   -on のあいだは、項目の背景の代わりになる。要素か -on が無ければ（古い NavBar、選択なし）、項目の背景のまま。
    大きさは --nav-indicator-w / -h、位置は transform。-ready のあいだは transform の変化が滑る（最初の表示では付いていない） */
 :where(.nav-bar) {
   position: relative;
@@ -692,7 +692,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* 広い画面では左に縦に並べる（components/NavBar.svelte が nav-bar-side を付ける）。項目は内容の高さで、上から順に */
+/* 広い画面では左に縦に並べる（使う側が nav-bar-side を付ける）。項目は内容の高さで、上から順に */
 .nav-bar.nav-bar-side {
   flex-direction: column;
   width: var(--nav-side-w);
@@ -850,7 +850,6 @@
   flex-direction: column;
   gap: var(--space-2);
 }
-/* ドラッグの間は文字を選べないようにする */
 .sortable-list.sortable-list-dragging {
   user-select: none;
 }
