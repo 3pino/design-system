@@ -1,6 +1,6 @@
 /* 共通の部品。tokens.cssだけに依存する */
 
-/* アイコン（ui-kit-web の Icon）。並べたときに縮まないようにする */
+/* アイコン。並べたときに縮まないようにする */
 .icon {
   flex: none;
 }
@@ -127,7 +127,7 @@
   background: transparent;
   color: var(--text-muted);
 }
-/* アイコンだけのボタン（入力欄の送信ボタンのような、正方形のボタン） */
+/* アイコンだけの、正方形のボタン */
 .btn.btn-icon-only {
   width: 36px;
   padding: 0;
@@ -324,7 +324,7 @@
   }
 }
 
-/* 読み込み中・処理中（Lucide の loader-circle。ui-kit-web の Loader）。
+/* 読み込み中・処理中（Lucide の loader-circle）。
    <span class="loader" role="status"><svg class="loader-icon spin">…</svg><span class="sr-only">読み込み中</span></span>
    画面に文字は出さない。行の中はそのまま、画面や領域の中央は .loader-center。
    すぐ終わる処理で一瞬だけ出ないように、--loader-delay のあいだは出さない（場所は取る） */
@@ -353,7 +353,7 @@
 .page-inner:has(> .loader-center:only-child) {
   min-height: 100%;
 }
-/* 処理中のボタン（ui-kit-web の Button・IconButton の busy）。中身の上に loader を重ね、幅は変えない。
+/* 処理中のボタン。中身の上に loader を重ね、幅は変えない。
    --loader-delay のあいだは中身のまま */
 .btn.btn-busy,
 .icon-btn.icon-btn-busy {
@@ -465,7 +465,7 @@
   cursor: default;
 }
 
-/* 範囲のスライダー。<div class="slider"><input type="range" class="slider-input"><span class="slider-value">50%</span></div>（ui-kit-web の Slider） */
+/* 範囲のスライダー。<div class="slider"><input type="range" class="slider-input"><span class="slider-value">50%</span></div> */
 .slider {
   display: flex;
   align-items: center;
@@ -603,7 +603,7 @@
   top: -5px;
   left: 14px;
 }
-/* 新しいものがあることを示す小さな丸い点（色は --danger）。読み上げ用の文言は aria-label（ui-kit-web の NavBar） */
+/* 新しいものがあることを示す小さな丸い点（色は --danger）。読み上げ用の文言は aria-label で付ける */
 .nav-bar-item-icon > .nav-bar-item-alert {
   position: absolute;
   top: -2px;
@@ -620,8 +620,8 @@
     0 0 0 2px var(--accent-soft),
     0 0 0 2px var(--surface);
 }
-/* 選択の背景は、押した項目まで滑って移る。.nav-bar-indicator（ナビの最初の要素）を ui-kit-web の NavBar が選択中の項目に重ね、
-   -on のあいだは、項目の背景の代わりになる。要素か -on が無ければ（古い NavBar、選択なし）、項目の背景のまま。
+/* 選択の背景は、押した項目まで滑って移る。.nav-bar-indicator（ナビの最初の要素）を選択中の項目に重ねて使う。
+   -on のあいだは、項目の背景の代わりになる。要素か -on が無ければ、項目の背景のまま。
    大きさは --nav-indicator-w / -h、位置は transform。-ready のあいだは transform の変化が滑る（最初の表示では付いていない） */
 :where(.nav-bar) {
   position: relative;
@@ -692,7 +692,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* 広い画面では左に縦に並べる（使う側が nav-bar-side を付ける）。項目は内容の高さで、上から順に */
+/* .nav-bar-side は左に縦に並べる（広い画面向け）。項目は内容の高さで、上から順に */
 .nav-bar.nav-bar-side {
   flex-direction: column;
   width: var(--nav-side-w);
@@ -809,7 +809,7 @@
   transform: translateY(-50%);
   color: var(--danger);
 }
-/* 行全体を押せるボタンにした設定の行（SettingRow に onclick を渡したとき）。ghost ボタンと同じ色 */
+/* 行全体を押せるボタンにした設定の行。ghost ボタンと同じ色 */
 .setting-row-button {
   width: calc(100% + var(--space-5) * 2);
   margin: 0 calc(var(--space-5) * -1);
@@ -1009,7 +1009,7 @@
   overflow-wrap: anywhere;
 }
 
-/* 入力欄の補完候補（メンションなど）。位置は使う側で決める */
+/* 入力欄の補完候補。位置は使う側で決める */
 .suggest-list {
   margin: 0;
   padding: var(--space-2);
@@ -1046,9 +1046,9 @@
   white-space: nowrap;
 }
 
-/* Value picker (ui-kit-web Select on Android): a .menu that opens next to its field, like any other menu button */
+/* Value picker: a .menu that opens next to its field, like any other menu button */
 /* The layer on body: above a modal (the field can be in one) and below toasts. It covers the safe area, and the menu
-   stays inside it (Select measures the layer) */
+   is to be placed inside it */
 .picker {
   position: fixed;
   inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px)
@@ -1060,7 +1060,7 @@
   position: fixed;
 }
 .picker-anchor > .picker-menu {
-  /* Close to the field, below and above (Menu reads it too) */
+  /* Close to the field, below and above (also read by the script which places the menu) */
   --menu-gap: 2px;
   position: absolute;
   top: calc(100% + var(--menu-gap));
@@ -1122,7 +1122,7 @@
   margin: 0;
   padding: var(--space-4) var(--space-5);
 }
-/* The closed state of Select on Android: .select drawn on a button */
+/* The closed state of a value picker: .select drawn on a button */
 .picker-trigger {
   display: flex;
   align-items: center;
@@ -1322,7 +1322,7 @@
   padding-right: calc(env(safe-area-inset-right, 0px) + var(--space-2));
 }
 
-/* Page frame (used with ui-kit-web Page.svelte) */
+/* Page frame */
 .page {
   flex: 1;
   min-height: 0;

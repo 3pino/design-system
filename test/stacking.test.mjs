@@ -1,4 +1,4 @@
-// The stacking order of the layers, read from the CSS: the list of a Select opened from a modal must cover that modal.
+// The stacking order of the layers, read from the CSS: the list of a value picker opened from a modal must cover that modal.
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

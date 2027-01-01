@@ -1,5 +1,5 @@
 // The sliding background of the nav bar, read from the CSS: without a placed indicator the selected item keeps its own
-// background (an older NavBar, or nothing selected), and in forced colors it stays on the item.
+// background (no indicator element, or nothing selected), and in forced colors it stays on the item.
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,7 +31,7 @@ const indicatorOn = '.nav-bar .nav-bar-indicator-on ~ .nav-bar-item.nav-bar-item
 test('the item loses its own background only while the indicator stands behind it', () => {
   const removed = all.filter((r) => /background:\s*none/.test(r.body) && r.selectors.some((s) => s.includes('.nav-bar-item-selected')));
   assert.deepEqual(removed.map((r) => r.selectors), [[indicatorOn]]);
-  // Not shown by itself: an indicator that was never placed (or an older NavBar, with none) changes nothing
+  // Not shown by itself: an indicator that was never placed changes nothing
   assert.ok(all.some((r) => r.media === '' && r.selectors.includes('.nav-bar-indicator') && /display:\s*none/.test(r.body)));
 });
 

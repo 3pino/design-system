@@ -76,7 +76,7 @@
   --z-toast: 90;
   --z-tooltip: 100;
 
-  /* 無効な項目の文字の装飾。取り消し線にしたいアプリは line-through にする */
+  /* 無効な項目の文字の装飾。取り消し線にするには line-through を指定する */
   --disabled-decoration: none;
 
   /* 動き */

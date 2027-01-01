@@ -1,5 +1,5 @@
 /* アプリの画面でよく使う、小さな汎用クラス（オプトイン）。
-   名前が短く、アプリの部品の名前とぶつかりやすいので、index.css には入れない。使うアプリだけが読み込む。
+   名前が短く、アプリの部品の名前とぶつかりやすいので、index.css には入れない。
    @import '@3pino/design-system/parts.css';
 
    面: .card（-warn・-title）。並び: .row（-wrap）・.grow。文字: .small・.block-title・.empty・.error-text。
