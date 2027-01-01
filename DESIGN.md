@@ -1,6 +1,6 @@
 # デザインガイド
 
-最終更新: v0.12.0
+最終更新: v0.12.2
 
 3pino のアプリ共通のデザインシステムの説明です。
 
@@ -218,7 +218,7 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 | モーダル | `.modal-scrim` / `.modal` | 幕は `--scrim`。本体は幅 `min(var(--modal-w, 420px), 100vw-32px)`・高さは `100dvh-32px` まで（超えると中でスクロール）・padding 16px・角丸 14px・`--surface`・枠 1px・`--shadow`・中央配置。出現はフェード + わずかなせり上がり（`--dur`）。ボタンは右寄せ・間隔 8px で、入りきらなければ折り返す（`.modal-actions`） |
 | モーダルの入力欄 | `.modal-form`（`.field`） | 縦並び・間隔 8px。見出し（`.field-label`）と欄は `.field` にまとめる（間隔 4px）。下に置く `.field-hint` / `.field-error` も同じ間隔。`parts.css` は不要 |
 | トースト | `.toasts` > `.toast`（`-error` `-text` `-action`） | 画面上部中央（幅 min(440px, 100vw-24px)）、`--surface`・枠・`--shadow`・14px。種類を見分けるのはエラーのみ（左に 3px の `--danger` 帯） |
-| ツールチップ | `[data-tooltip]`（`data-tooltip-pos="bottom"`） | アイコンのみのボタンの補足。ホバー（0.4s 後）かキーボードフォーカスで出る。読み上げは `aria-label`。親の `overflow` で切れるので端は下向きに |
+| ツールチップ | `.tooltip` / `-content` / `-arrow` | `--surface` 地・枠 1px・`--radius-sm`・`--shadow`・12px で、下（または上）に矢印。要素と位置は ui-kit-web の [`tooltip`](https://github.com/3pino/ui-kit-web/blob/main/development/ui.md#ツールチップ) が作る。`title` 属性は使わない |
 | スクロール領域 | `.scroll` / `.scroll-x` | `overflow-y: auto` / `overflow-x: auto`、`scrollbar-width: thin; scrollbar-color: var(--border) transparent` |
 | 回転 | `.spin` | 0.9s linear 無限 |
 | 読み込み中・処理中 | `.loader`（`.loader-center`） / `.loader-icon` | Lucide の `loader-circle` が回る。画面に文字は出さず、読み上げの名前は中の `.sr-only`。`--loader-delay`（既定 200ms）のあいだは出さない。行の中はそのまま、画面や領域の中央は `.loader-center`（`--text-muted`。`.page-inner` の中身がこれのみなら画面の中央）。ボタンは `.btn-busy` / `.icon-btn-busy` で中身の上に重ねる（幅は変わらない） |
@@ -257,8 +257,8 @@ const hueOf = (id: string) => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)
 - 読み込み中・処理中は `.loader` にそろえ、「読み込み中」などの文字は出さない。文字を添えるのは、アイコンのみでは何をしているか分からないとき（ダウンロードの割合、時間のかかる処理）のみで、`.status-line-busy` を使う。
 - `prefers-reduced-motion: reduce` では全アニメーション・トランジションを 0.01ms にする（`base.css` に入っている）。`.loader` のみは、回さずにゆっくり濃淡を変える。JS の `element.animate()` を使う場合は `base.css` が効かないため、呼ぶ側で `matchMedia('(prefers-reduced-motion: reduce)').matches` を確認して省く。
 - 要素を `translate` でスライドさせる遷移では、もともと溢れていない軸（`scrollWidth <= clientWidth` / `scrollHeight <= clientHeight`）を遷移中 `overflow: hidden` で固定し、重ねる要素の寸法も `100%` や可視範囲内に収めてサブピクセル丸めを避ける（一時的なスクロールバーの出現・消滅で画面全体がガタつくのを防ぐ）。
-- タッチ操作のデバイスでは押したあとも `:hover` が残るため、ホバー表現は `@media (hover: hover)` の中に書く。`.menu-item`・`.icon-btn`・`.nav-bar-item`・ツールチップが該当し、`.setting-row-button` は `(hover: none)` で打ち消す（`.btn` は未対応）。
-- アイコンのみのボタンには必ず `aria-label`（見える補足は `data-tooltip`）。飾りのアイコンは `aria-hidden`。
+- タッチ操作のデバイスでは押したあとも `:hover` が残るため、ホバー表現は `@media (hover: hover)` の中に書く。`.menu-item`・`.icon-btn`・`.nav-bar-item` が該当し、`.setting-row-button` は `(hover: none)` で打ち消す（`.btn` は未対応）。
+- アイコンのみのボタンには必ず `aria-label`（見える補足はツールチップ）。飾りのアイコンは `aria-hidden`。
 - キーボードフォーカスは `:focus-visible` の 2px `--ring` 輪郭。
 - 色のみに頼らない（状態はアイコン・文言・形も併用）。
 - タッチ: ピンチ拡大を止める `touch-action: pan-x pan-y`、ボタン類のテキスト選択・長押しコールアウトを止める。

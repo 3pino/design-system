@@ -361,11 +361,6 @@
   text-decoration: none;
   animation: loader-busy-text 0s linear var(--loader-delay, 200ms) forwards;
 }
-/* data-tooltip の文字は隠さない */
-.btn.btn-busy::after,
-.icon-btn.icon-btn-busy::after {
-  -webkit-text-fill-color: currentColor;
-}
 .btn.btn-busy > :not(.loader),
 .icon-btn.icon-btn-busy > :not(.loader) {
   animation: loader-busy-content 0s linear var(--loader-delay, 200ms) forwards;
@@ -1247,41 +1242,69 @@
   }
 }
 
-/* ツールチップ（アイコンだけのボタンの補足）。<button data-tooltip="コピー" aria-label="コピー">。
-   位置は上（既定）、data-tooltip-pos="bottom" で下。ホバーできる環境とキーボードフォーカスで出る。
-   親の overflow で切れるので、端のボタンは下向きにするなどで避ける。読み上げは aria-label で行う */
-[data-tooltip] {
-  position: relative;
-}
-[data-tooltip]::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + var(--space-3));
-  transform: translateX(-50%);
+/* ツールチップ。要素と位置（left・top・data-side・矢印の横位置）は @3pino/ui-kit-web/tooltip が作る:
+   <div class="tooltip" data-side="top"><div class="tooltip-content">…</div><span class="tooltip-arrow"></span></div>
+   テーマは --tooltip-bg・--tooltip-text・--tooltip-border・--tooltip-radius・--tooltip-max-width か、このクラスの上書きで変える */
+.tooltip {
+  position: fixed;
   z-index: var(--z-tooltip);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-xs);
-  background: var(--text);
-  color: var(--bg);
+  width: max-content;
+  max-width: min(var(--tooltip-max-width, 320px), 100vw - 12px);
+  padding: var(--space-2) var(--space-4);
+  background: var(--tooltip-bg, var(--surface));
+  color: var(--tooltip-text, var(--text));
+  border: 1px solid var(--tooltip-border, var(--border));
+  border-radius: var(--tooltip-radius, var(--radius-sm));
+  box-shadow: var(--shadow);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-medium);
-  white-space: nowrap;
+  font-weight: normal;
+  line-height: var(--lh-tight);
+  text-align: left;
+  overflow-wrap: anywhere;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease);
+  -webkit-user-select: none;
+  user-select: none;
+  animation: tooltip-in var(--dur) var(--ease);
 }
-[data-tooltip][data-tooltip-pos='bottom']::after {
+/* 文字のみのときは、改行をそのまま出す */
+.tooltip-content.tooltip-text {
+  white-space: pre-line;
+}
+.tooltip-content :is(p, ul, ol, pre) {
+  margin: 0;
+}
+.tooltip-content img {
+  display: block;
+  max-width: 100%;
+}
+.tooltip .kbd {
+  padding: 0 var(--space-2);
+  color: var(--text-muted);
+}
+/* 中の半分は本体の枠に重なり、枠の続きに見える。--tooltip-arrow-x は本体の左端から矢印の中心まで */
+.tooltip-arrow {
+  position: absolute;
+  left: calc(var(--tooltip-arrow-x, 50%) - 5px);
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border: solid var(--tooltip-border, var(--border));
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+.tooltip[data-side='bottom'] {
+  --tooltip-slide: -3px;
+}
+.tooltip[data-side='bottom'] .tooltip-arrow {
+  top: -5px;
   bottom: auto;
-  top: calc(100% + var(--space-3));
+  border-width: 1px 0 0 1px;
 }
-[data-tooltip]:focus-visible::after {
-  opacity: 1;
-}
-@media (hover: hover) {
-  [data-tooltip]:hover::after {
-    opacity: 1;
-    transition-delay: 0.4s;
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--tooltip-slide, 3px));
   }
 }
 

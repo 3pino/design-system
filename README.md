@@ -1,6 +1,6 @@
 # @3pino/design-system
 
-最終更新: v0.12.0
+最終更新: v0.12.2
 
 3pino のアプリ共通のデザインシステム（純 CSS）。[Disnans](https://github.com/3pino/disnans) の見た目をもとにしています。
 
@@ -52,7 +52,7 @@ Vite・webpack など、`@import` で node_modules を解決できるバンド�
 
 - ブレークポイントは **767px**（`@media (max-width: 767px)` がモバイル）。CSS 変数は `@media` の条件に使えないので、各アプリで定数として揃える。
 - アイコンは Lucide、線幅 2、大きさは 14 / 16 / 20（`.icon-sm` / `.icon-md` / `.icon-lg`）。
-- アイコンのみのボタンには `aria-label`。見える補足は `data-tooltip`。
+- アイコンのみのボタンには `aria-label`。見える補足は `@3pino/ui-kit-web/tooltip`。
 
 ## このリポジトリを変更するとき
 
