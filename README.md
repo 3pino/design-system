@@ -22,7 +22,7 @@
 
 ```sh
 # GitHub から。タグを指定する
-npm install github:3pino/design-system#v0.12.1
+npm install github:3pino/design-system#v0.12.2
 ```
 
 ### 2. 読み込む
